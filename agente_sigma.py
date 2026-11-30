@@ -42,8 +42,9 @@ def crear_driver():
     opts.add_argument('--disable-extensions')
     opts.add_argument('--disable-software-rasterizer')
     opts.add_argument('--disable-background-networking')
-    opts.add_argument('--single-process')
-    opts.add_argument('--remote-debugging-port=0')
+    opts.add_argument('--disable-setuid-sandbox')
+    opts.add_argument('--shm-size=2gb')
+    opts.add_argument('--disable-features=VizDisplayCompositor')
     opts.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36')
     opts.add_experimental_option('prefs', {
         'download.default_directory':    download_dir,
