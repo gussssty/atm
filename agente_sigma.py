@@ -279,78 +279,101 @@ def descargar_excel(sesion):
             break
 
     if not btn_export:
-        print('  ⚠ Usando ID conocido: form:buttonExportXlsTerm')
         btn_export = 'form:buttonExportXlsTerm'
 
-    # PASO 1: POST al monitor para disparar la descarga
-    # SIGMA redirige a procesando.xhtml y desde ahí descarga el archivo
-    post_data = {
-        'javax.faces.partial.ajax': 'false',
-        'javax.faces.ViewState': viewstate or 'stateless',
-        form_id: form_id,
-        btn_export: btn_export,
-        'javax.faces.source': btn_export,
-    }
+    # El botón es un <a href="..."> no un form submit — buscar su href directamente
+    # Patrones: href con procesando o exportXls o buttonExport
+    href_excel = None
+    for pat in [
+        r'id="' + re.escape(btn_export) + r'"[^>]*href=["\']([^"\']+)["\']',
+        r'href=["\']([^"\']+)["\'][^>]*id="' + re.escape(btn_export) + r'"',
+        r'id="' + re.escape(btn_export) + r'".*?href=["\']([^"\']+)["\']',
+        r'href=["\']([^"\']*procesando[^"\']*)["\']',
+        r'href=["\']([^"\']*export[^"\']*)["\']',
+    ]:
+        m = re.search(pat, html, re.I | re.S)
+        if m:
+            href_excel = m.group(1)
+            print(f'  href botón: {href_excel}')
+            break
+
+    # El botón usa mojarra.jsfcljs → POST form con campo btn_export
+    # Recopilar todos los hidden inputs del form para el POST completo
+    hidden = {}
+    for m in re.finditer(
+        r'<input[^>]+type=["\']hidden["\'][^>]*name="([^"]+)"[^>]*value="([^"]*)"',
+        html, re.I
+    ):
+        hidden[m.group(1)] = m.group(2)
+    for m in re.finditer(
+        r'<input[^>]+name="([^"]+)"[^>]*type=["\']hidden["\'][^>]*value="([^"]*)"',
+        html, re.I
+    ):
+        hidden[m.group(1)] = m.group(2)
+    print(f'  Hidden fields: {list(hidden.keys())}')
+
+    post_data = dict(hidden)
+    post_data[form_id] = form_id
+    post_data[btn_export] = btn_export
+    post_data['javax.faces.ViewState'] = viewstate or post_data.get('javax.faces.ViewState', 'stateless')
 
     sesion.headers.update({
         'Content-Type': 'application/x-www-form-urlencoded',
         'Referer': URL_MONITOR,
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept': 'application/vnd.ms-excel,application/octet-stream,text/html,*/*',
     })
 
-    print('  PASO 1: POST al monitor (disparo descarga)...')
+    print('  POST form con buttonExportXlsTerm...')
     try:
         r1 = sesion.post(URL_MONITOR, data=post_data, timeout=60, allow_redirects=True)
-        url_post = r1.url
-        print(f'  Respuesta: {r1.status_code} → {url_post}')
+        ct1 = r1.headers.get('Content-Type', '')
+        cd1 = r1.headers.get('Content-Disposition', '')
+        print(f'  POST resp: {r1.status_code} | CT:{ct1} | CD:{cd1} | {len(r1.content)//1024}KB')
+        print(f'  POST inicio: {r1.content[:80]}')
     except Exception as e:
-        print(f'  ✗ Error POST monitor: {e}')
+        print(f'  ✗ Error POST: {e}')
         return None
 
-    # PASO 2: GET a procesando.xhtml para obtener el archivo
-    # Puede que el POST ya haya redirigido ahí, o hay que ir explícitamente
-    print('  PASO 2: GET procesando.xhtml para obtener el Excel...')
-    sesion.headers.update({
-        'Accept': 'application/vnd.ms-excel,application/octet-stream,*/*',
-        'Referer': URL_MONITOR,
-    })
+    # Si el POST ya devolvió el archivo Excel
+    es_excel_post = ('excel' in ct1.lower() or 'octet' in ct1.lower() or
+                     'attachment' in cd1.lower() or
+                     (len(r1.content) > 10000 and b'<html' not in r1.content[:20] and b'<?xml' not in r1.content[:10]))
+    if es_excel_post:
+        print('  ✓ Excel vino en el POST')
+        contenido = r1.content
+        content_disp = cd1
+    else:
+        # GET a procesando.xhtml — puede redirigir directamente al archivo
+        print('  GET procesando.xhtml (esperando redirect al archivo)...')
+        sesion.headers.update({
+            'Accept': 'application/vnd.ms-excel,application/octet-stream,*/*',
+            'Referer': URL_MONITOR,
+        })
+        try:
+            r2 = sesion.get(URL_PROCESANDO, timeout=60, allow_redirects=False)
+            print(f'  procesando: {r2.status_code} | CT:{r2.headers.get("Content-Type","")} | loc:{r2.headers.get("Location","")}')
 
-    try:
-        r2 = sesion.get(URL_PROCESANDO, timeout=60)
-        content_type = r2.headers.get('Content-Type', '')
-        content_disp = r2.headers.get('Content-Disposition', '')
-        contenido = r2.content
-        print(f'  procesando.xhtml: {r2.status_code} | {content_type} | {len(contenido)//1024}KB')
-
-        # Si ya vino el archivo en el POST (algunos JSF lo hacen)
-        if len(r1.content) > 5000 and b'<html' not in r1.content[:50]:
-            print('  ✓ Archivo ya vino en el POST')
-            contenido = r1.content
-            content_disp = r1.headers.get('Content-Disposition', '')
-        elif len(contenido) < 500:
-            print(f'  Respuesta pequeña en procesando — intentando alternativo...')
-            return _descargar_alternativo(sesion, html, viewstate, form_id)
-        elif b'<!DOCTYPE' in contenido[:30] or b'<html' in contenido[:30]:
-            # Es HTML de procesando — puede tener un link/iframe al archivo
-            print('  procesando.xhtml devolvió HTML — buscando link de descarga...')
-            link_dl = re.search(r'href=["\']([^"\']*(?:download|descarg|export|xls)[^"\']*)["\']',
-                                r2.text, re.I)
-            if link_dl:
-                dl_url = link_dl.group(1)
-                if not dl_url.startswith('http'):
-                    dl_url = BASE_URL + dl_url
-                print(f'  Link descarga: {dl_url}')
-                r3 = sesion.get(dl_url, timeout=60)
+            # Si redirige al archivo
+            if r2.status_code in (301, 302, 303, 307, 308):
+                loc = r2.headers.get('Location', '').replace('http://', 'https://')
+                if not loc.startswith('http'):
+                    loc = BASE_URL + loc
+                print(f'  → Redirect a: {loc}')
+                r3 = sesion.get(loc, timeout=60, allow_redirects=True)
+                ct3 = r3.headers.get('Content-Type', '')
+                print(f'  Archivo: {r3.status_code} | CT:{ct3} | {len(r3.content)//1024}KB')
                 contenido = r3.content
                 content_disp = r3.headers.get('Content-Disposition', '')
-                print(f'  Archivo final: {r3.status_code} | {len(contenido)//1024}KB')
             else:
-                print('  Link no encontrado — intentando alternativo...')
-                return _descargar_alternativo(sesion, html, viewstate, form_id)
-
-    except Exception as e:
-        print(f'  ✗ Error GET procesando: {e}')
-        return None
+                # Seguir con allow_redirects=True
+                r2b = sesion.get(URL_PROCESANDO, timeout=60, allow_redirects=True)
+                contenido = r2b.content
+                content_disp = r2b.headers.get('Content-Disposition', '')
+                print(f'  procesando final: {r2b.status_code} | CT:{r2b.headers.get("Content-Type","")} | {len(contenido)//1024}KB')
+                print(f'  Inicio: {contenido[:120]}')
+        except Exception as e:
+            print(f'  ✗ Error GET procesando: {e}')
+            return None
 
     if len(contenido) < 500:
         print(f'  ✗ Archivo muy pequeño: {contenido[:200]}')
@@ -419,86 +442,61 @@ def procesar_excel(resultado):
     data = io.BytesIO(contenido)
 
     df = None
+    print(f'  Primeros chars: {contenido[:120]}')
 
-    # Diagnóstico: mostrar primeros bytes reales
-    print(f'  Primeros bytes (hex): {contenido[:20].hex()}')
-    print(f'  Primeros chars: {contenido[:80]}')
-
-    # El archivo puede tener HTML de procesando.xhtml pegado antes del XML del Excel.
-    # Estructura real: <?xml...?><!DOCTYPE html>...<?xml...?><Workbook...>
-    # Hay que encontrar el <?xml que precede al Workbook, no el primero.
-    contenido_limpio = contenido
-
-    # Buscar el Workbook directamente (es el XML de Excel real)
-    idx_wb = contenido_limpio.find(b'<Workbook')
-    if idx_wb > 0:
-        # Retroceder para incluir la declaración XML que está antes del Workbook
-        trozo_antes = contenido_limpio[:idx_wb]
-        idx_xml_antes = trozo_antes.rfind(b'<?xml')
-        if idx_xml_antes >= 0:
-            contenido_limpio = contenido_limpio[idx_xml_antes:]
-            print(f'  Saltando {idx_xml_antes} bytes — usando XML del Workbook')
-        else:
-            contenido_limpio = contenido_limpio[idx_wb:]
-            print(f'  Saltando al Workbook directamente')
-    elif contenido_limpio.startswith(b'\xef\xbb\xbf'):
-        contenido_limpio = contenido_limpio[3:]  # UTF-8 BOM
-
-    # Detectar si es XML (SpreadsheetML de Excel 2003 / SIGMA)
-    es_xml = contenido_limpio[:200].lstrip().startswith(b'<?xml') or b'Workbook' in contenido_limpio[:500]
-
-    if es_xml:
-        print('  Formato: XML SpreadsheetML')
-        try:
-            from lxml import etree
-            root = etree.fromstring(contenido_limpio)
-            ns = {'ss': 'urn:schemas-microsoft-com:office:spreadsheet'}
-            # Buscar la hoja correcta (primera hoja con datos)
-            sheets = root.findall('.//ss:Worksheet', ns)
-            if not sheets:
-                # sin namespace
-                ns = {}
-                sheets = root.findall('.//{urn:schemas-microsoft-com:office:spreadsheet}Worksheet')
-            filas_data = []
-            encabezado = None
-            hoja_ok = None
-            for sheet in sheets:
-                rows = sheet.findall('.//{urn:schemas-microsoft-com:office:spreadsheet}Row')
-                if len(rows) > 5:
-                    hoja_ok = rows
+    # Intento 1: lxml parser HTML (robusto con XML malformado)
+    try:
+        from lxml import etree
+        parser = etree.HTMLParser(encoding='utf-8')
+        root = etree.fromstring(contenido, parser)
+        tablas = root.findall('.//table')
+        print(f'  lxml HTML: {len(tablas)} tablas encontradas')
+        for tabla in tablas:
+            filas = tabla.findall('.//tr')
+            if len(filas) < 3:
+                continue
+            encabezado = [td.text_content().strip() if hasattr(td, 'text_content') else (td.text or '')
+                          for td in filas[0].findall('./th') or filas[0].findall('./td')]
+            if not any('terminal' in h.lower() or 'nro' in h.lower() for h in encabezado):
+                # probar segunda fila como encabezado
+                encabezado = [td.text_content().strip() if hasattr(td, 'text_content') else (td.text or '')
+                              for td in filas[1].findall('./th') or filas[1].findall('./td')]
+                filas = filas[2:]
+            else:
+                filas = filas[1:]
+            if encabezado and filas:
+                rows_data = []
+                for fila in filas:
+                    celdas = fila.findall('./td')
+                    if celdas:
+                        rows_data.append([td.text_content().strip() if hasattr(td, 'text_content') else (td.text or '')
+                                          for td in celdas])
+                if rows_data:
+                    df = pd.DataFrame(rows_data, columns=encabezado[:len(rows_data[0])] if encabezado else None)
+                    print(f'  lxml HTML OK: {len(df)} filas')
                     break
-            if hoja_ok:
-                for i, row in enumerate(hoja_ok):
-                    cells = row.findall('{urn:schemas-microsoft-com:office:spreadsheet}Cell')
-                    vals = []
-                    for cell in cells:
-                        data_el = cell.find('{urn:schemas-microsoft-com:office:spreadsheet}Data')
-                        vals.append(data_el.text if data_el is not None else '')
-                    if i == 0:
-                        encabezado = vals
-                    else:
-                        filas_data.append(vals)
-                if encabezado and filas_data:
-                    df = pd.DataFrame(filas_data, columns=encabezado)
-                    print(f'  XML OK: {len(df)} filas')
-        except Exception as e:
-            print(f'  XML parse error: {e}')
+    except Exception as e:
+        print(f'  lxml HTML error: {e}')
 
-    if df is None and (b'<' in contenido[:10] or b'html' in contenido[:20].lower()):
-        print('  Formato: HTML tabla')
+    # Intento 2: pd.read_html con lxml (sin beautifulsoup)
+    if df is None:
         try:
             import warnings
-            from bs4 import XMLParsedAsHTMLWarning
-            warnings.filterwarnings('ignore', category=XMLParsedAsHTMLWarning)
-            tablas = pd.read_html(io.BytesIO(contenido), encoding='latin1')
+            warnings.filterwarnings('ignore')
+            tablas = pd.read_html(io.BytesIO(contenido), encoding='utf-8', flavor='lxml')
+            print(f'  pd.read_html lxml: {len(tablas)} tablas')
             for t in tablas:
                 cols = [str(c).lower() for c in t.columns]
                 if any('terminal' in c or 'nro' in c for c in cols):
                     df = t; break
-            if df is None and tablas: df = tablas[0]
+            if df is None and tablas:
+                df = tablas[0]
+            if df is not None:
+                print(f'  pd.read_html OK: {len(df)} filas')
         except Exception as e:
-            print(f'  HTML parse error: {e}')
+            print(f'  pd.read_html lxml error: {e}')
 
+    # Intento 3: Excel binario
     if df is None:
         for engine in ['xlrd', 'openpyxl']:
             try:
