@@ -13,7 +13,6 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from webdriver_manager.chrome import ChromeDriverManager
 
 SIGMA_USER     = os.environ.get('SIGMA_USER', '')
 SIGMA_PASSWORD = os.environ.get('SIGMA_PASSWORD', '')
@@ -47,10 +46,9 @@ def crear_driver():
         'download.directory_upgrade':    True,
         'safebrowsing.enabled':          False,
     })
-    # Usar webdriver-manager para que coincida la versión de Chrome
-    service = Service(ChromeDriverManager().install())
-    driver = webdriver.Chrome(service=service, options=opts)
-    driver.set_page_load_timeout(30)
+    # Selenium Manager (integrado en Selenium 4.6+) detecta ChromeDriver automáticamente
+    driver = webdriver.Chrome(options=opts)
+    driver.set_page_load_timeout(60)  # más tiempo para redes lentas
     return driver
 
 def salvar_debug(driver, nombre='sigma_debug.html'):
