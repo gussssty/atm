@@ -1,7 +1,8 @@
 """
 agente_sigma.py — Descarga el estado de terminales desde SIGMA Red Link
 usando Selenium (Chrome headless).
-Flujo: Login → navegar a vistaPorTerminal → click DESCARGAR → procesar Excel
+Flujo: Login → pantalla portal (home.xhtml) → click Monitor de Hardware
+      → vistaPorTerminal → click DESCARGAR → procesar Excel
 """
 
 import os, io, json, time, glob
@@ -18,6 +19,7 @@ SIGMA_USER     = os.environ.get('SIGMA_USER', '')
 SIGMA_PASSWORD = os.environ.get('SIGMA_PASSWORD', '')
 
 URL_LOGIN   = 'https://sigma.redlink.com.ar/monitorhw/pages/login.xhtml'
+URL_PORTAL  = 'https://sigma.redlink.com.ar/portal/pages/home.xhtml'
 URL_MONITOR = 'https://sigma.redlink.com.ar/monitorhw/pages/vistaPorTerminal.xhtml'
 
 ESTADO_CONFIG = {
@@ -72,11 +74,12 @@ def login(driver):
 
         user_field.clear(); user_field.send_keys(SIGMA_USER)
         pass_field.clear(); pass_field.send_keys(SIGMA_PASSWORD)
-        print(f'  Credenciales ingresadas. Enviando...')
+        print('  Credenciales ingresadas. Enviando...')
 
-        # Buscar botón submit
+        # Botón "Ingresar"
         try:
-            btn = driver.find_element(By.CSS_SELECTOR, 'input[type="submit"], button[type="submit"]')
+            btn = driver.find_element(By.CSS_SELECTOR,
+                'input[type="submit"], button[type="submit"], input[value*="Ingresar"], button')
             btn.click()
         except:
             pass_field.submit()
@@ -92,6 +95,46 @@ def login(driver):
                 print('  ✗ Credenciales incorrectas')
                 return False
             print('  ⚠ Sigue en login pero sin error visible — continuando...')
+
+        # --- NUEVA PANTALLA PORTAL ---
+        # Después del login puede aparecer home.xhtml con los módulos.
+        # Hay que hacer click en "MONITOR DE HARDWARE" para ir a vistaPorTerminal.
+        if 'portal' in url_actual.lower() or 'home' in url_actual.lower():
+            print('  Portal detectado — buscando Monitor de Hardware...')
+            try:
+                # Buscar el ícono/link "MONITOR DE HARDWARE"
+                hw_link = None
+                for selector in [
+                    'a[href*="monitorhw"]',
+                    'a[href*="vistaPorTerminal"]',
+                    'a[title*="Hardware"]',
+                    'a[title*="HARDWARE"]',
+                ]:
+                    elems = driver.find_elements(By.CSS_SELECTOR, selector)
+                    if elems:
+                        hw_link = elems[0]; break
+
+                # Si no encontró por href, buscar por texto
+                if not hw_link:
+                    for a in driver.find_elements(By.TAG_NAME, 'a'):
+                        txt = (a.text + ' ' + (a.get_attribute('title') or '')).upper()
+                        if 'HARDWARE' in txt:
+                            hw_link = a; break
+
+                if hw_link:
+                    print(f'  ✓ Link Hardware encontrado: {hw_link.get_attribute("href")}')
+                    driver.execute_script("arguments[0].click();", hw_link)
+                    time.sleep(3)
+                    print(f'  URL post-click: {driver.current_url}')
+                else:
+                    # Intentar navegar directo
+                    print('  ⚠ Link no encontrado, navegando directo a vistaPorTerminal...')
+                    driver.get(URL_MONITOR)
+                    time.sleep(3)
+            except Exception as e:
+                print(f'  ⚠ Error al navegar desde portal: {e}')
+                driver.get(URL_MONITOR)
+                time.sleep(3)
 
         print('  ✓ Login completado')
         return True
