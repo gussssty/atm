@@ -1,288 +1,320 @@
 """
 agente_sigma.py — Descarga el estado de terminales desde SIGMA Red Link
-usando Selenium (Chrome headless).
-Flujo: Login → pantalla portal (home.xhtml) → click Monitor de Hardware
-      → vistaPorTerminal → click DESCARGAR → procesar Excel
+usando requests HTTP (sin Selenium/Chrome).
+Flujo: Login POST → obtener ViewState JSF → GET vistaPorTerminal →
+       POST exportar Excel → procesar archivo
 """
 
-import os, io, json, time, glob
+import os, io, json, time, re
+import requests
 import pandas as pd
 from datetime import datetime, timezone, timedelta
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 SIGMA_USER     = os.environ.get('SIGMA_USER', '')
 SIGMA_PASSWORD = os.environ.get('SIGMA_PASSWORD', '')
 
-URL_LOGIN   = 'https://sigma.redlink.com.ar/monitorhw/pages/login.xhtml'
-URL_PORTAL  = 'https://sigma.redlink.com.ar/portal/pages/home.xhtml'
-URL_MONITOR = 'https://sigma.redlink.com.ar/monitorhw/pages/vistaPorTerminal.xhtml'
+BASE_URL    = 'https://sigma.redlink.com.ar'
+URL_LOGIN   = f'{BASE_URL}/monitorhw/pages/login.xhtml'
+URL_PORTAL  = f'{BASE_URL}/portal/pages/home.xhtml'
+URL_MONITOR = f'{BASE_URL}/monitorhw/pages/vistaPorTerminal.xhtml'
 
 ESTADO_CONFIG = {
     'OK':                {'color':'#43A047','icono':'✓', 'label':'Operativo'},
     'ADVERTENCIA':       {'color':'#43A047','icono':'⚠', 'label':'Advertencia'},
     'INSUMOS':           {'color':'#43A047','icono':'📦','label':'Sin insumos'},
     'NO PAGA':           {'color':'#E53935','icono':'💸','label':'No dispensa'},
+    'NO DISPENSA':       {'color':'#E53935','icono':'💸','label':'No dispensa'},
     'DEPOSITO':          {'color':'#43A047','icono':'🏦','label':'Falla depósito'},
     'FUERA DE SERVICIO': {'color':'#E53935','icono':'✗', 'label':'Fuera de servicio'},
     'SIN DATOS':         {'color':'#90A4AE','icono':'?', 'label':'Sin datos'},
 }
 DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
 
-def crear_driver():
-    download_dir = os.path.abspath('.')
-    opts = Options()
-    opts.add_argument('--headless')
-    opts.add_argument('--no-sandbox')
-    opts.add_argument('--disable-dev-shm-usage')
-    opts.add_argument('--disable-gpu')
-    opts.add_argument('--window-size=1920,1080')
-    opts.add_argument('--disable-extensions')
-    opts.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36')
-    opts.add_experimental_option('prefs', {
-        'download.default_directory':    download_dir,
-        'download.prompt_for_download':  False,
-        'download.directory_upgrade':    True,
-        'safebrowsing.enabled':          False,
-    })
-    # Selenium Manager (integrado en Selenium 4.6+) detecta ChromeDriver automáticamente
-    driver = webdriver.Chrome(options=opts)
-    driver.set_page_load_timeout(60)  # más tiempo para redes lentas
-    return driver
+HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                  '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'Accept-Language': 'es-AR,es;q=0.9,en;q=0.8',
+    'Accept-Encoding': 'gzip, deflate, br',
+    'Connection': 'keep-alive',
+}
 
-def salvar_debug(driver, nombre='sigma_debug.html'):
-    with open(nombre, 'w', encoding='utf-8', errors='replace') as f:
-        f.write(f'<!-- URL: {driver.current_url} -->\n')
-        f.write(driver.page_source)
-    print(f'  Debug guardado: {nombre}')
 
-def login(driver):
+def extraer_viewstate(html):
+    """Extrae javax.faces.ViewState del HTML de una página JSF."""
+    patterns = [
+        r'name="javax\.faces\.ViewState"[^>]*value="([^"]+)"',
+        r'value="([^"]+)"[^>]*name="javax\.faces\.ViewState"',
+        r'javax\.faces\.ViewState["\s]*:["\s]*"([^"]+)"',
+    ]
+    for p in patterns:
+        m = re.search(p, html)
+        if m:
+            return m.group(1)
+    return None
+
+
+def extraer_form_id(html):
+    """Extrae el id del primer form JSF."""
+    m = re.search(r'<form[^>]+id="([^"]+)"', html)
+    return m.group(1) if m else 'form'
+
+
+def crear_sesion():
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    s.verify = True
+    return s
+
+
+def login(sesion):
     print('🔐 Iniciando sesión en SIGMA...')
-    driver.get(URL_LOGIN)
-    wait = WebDriverWait(driver, 15)
 
+    # 1. GET login para obtener ViewState y cookies iniciales
     try:
-        # Esperar campo usuario
-        user_field = wait.until(EC.presence_of_element_located(
-            (By.CSS_SELECTOR, 'input[type="text"], input[name*="usuario"], input[id*="usuario"]')))
-        pass_field = driver.find_element(By.CSS_SELECTOR,
-            'input[type="password"], input[name*="password"], input[name*="clave"]')
-
-        user_field.clear(); user_field.send_keys(SIGMA_USER)
-        pass_field.clear(); pass_field.send_keys(SIGMA_PASSWORD)
-        print('  Credenciales ingresadas. Enviando...')
-
-        # Botón "Ingresar"
-        try:
-            btn = driver.find_element(By.CSS_SELECTOR,
-                'input[type="submit"], button[type="submit"], input[value*="Ingresar"], button')
-            btn.click()
-        except:
-            pass_field.submit()
-
-        time.sleep(4)
-        url_actual = driver.current_url
-        print(f'  URL post-login: {url_actual}')
-
-        # Verificar login fallido
-        if 'login' in url_actual.lower():
-            src = driver.page_source.lower()
-            if any(x in src for x in ['incorrecto','invalido','error','invalid','wrong']):
-                print('  ✗ Credenciales incorrectas')
-                return False
-            print('  ⚠ Sigue en login pero sin error visible — continuando...')
-
-        # --- NUEVA PANTALLA PORTAL ---
-        # Después del login puede aparecer home.xhtml con los módulos.
-        # Hay que hacer click en "MONITOR DE HARDWARE" para ir a vistaPorTerminal.
-        if 'portal' in url_actual.lower() or 'home' in url_actual.lower():
-            print('  Portal detectado — buscando Monitor de Hardware...')
-            try:
-                # Buscar el ícono/link "MONITOR DE HARDWARE"
-                hw_link = None
-                for selector in [
-                    'a[href*="monitorhw"]',
-                    'a[href*="vistaPorTerminal"]',
-                    'a[title*="Hardware"]',
-                    'a[title*="HARDWARE"]',
-                ]:
-                    elems = driver.find_elements(By.CSS_SELECTOR, selector)
-                    if elems:
-                        hw_link = elems[0]; break
-
-                # Si no encontró por href, buscar por texto
-                if not hw_link:
-                    for a in driver.find_elements(By.TAG_NAME, 'a'):
-                        txt = (a.text + ' ' + (a.get_attribute('title') or '')).upper()
-                        if 'HARDWARE' in txt:
-                            hw_link = a; break
-
-                if hw_link:
-                    print(f'  ✓ Link Hardware encontrado: {hw_link.get_attribute("href")}')
-                    driver.execute_script("arguments[0].click();", hw_link)
-                    time.sleep(3)
-                    print(f'  URL post-click: {driver.current_url}')
-                else:
-                    # Intentar navegar directo
-                    print('  ⚠ Link no encontrado, navegando directo a vistaPorTerminal...')
-                    driver.get(URL_MONITOR)
-                    time.sleep(3)
-            except Exception as e:
-                print(f'  ⚠ Error al navegar desde portal: {e}')
-                driver.get(URL_MONITOR)
-                time.sleep(3)
-
-        print('  ✓ Login completado')
-        return True
-
+        r = sesion.get(URL_LOGIN, timeout=30)
+        r.raise_for_status()
+        print(f'  GET login: {r.status_code} ({len(r.text)} chars)')
     except Exception as e:
-        print(f'  ✗ Error en login: {e}')
-        salvar_debug(driver)
+        print(f'  ✗ Error GET login: {e}')
         return False
 
-def descargar_excel(driver):
-    print('📥 Navegando a Monitor de Hardware...')
-    download_dir = os.path.abspath('.')
+    viewstate = extraer_viewstate(r.text)
+    form_id   = extraer_form_id(r.text)
+    print(f'  ViewState: {"OK" if viewstate else "NO ENCONTRADO"}')
+    print(f'  Form ID: {form_id}')
 
-    # Registrar archivos existentes antes de descargar
-    antes = set(glob.glob(os.path.join(download_dir, '*.xls*')) +
-                glob.glob(os.path.join(download_dir, '*.csv')))
+    if not viewstate:
+        with open('sigma_login_debug.html', 'w', encoding='utf-8') as f:
+            f.write(r.text)
+        print('  Debug guardado: sigma_login_debug.html')
 
-    driver.get(URL_MONITOR)
-    time.sleep(5)
-    print(f'  URL actual: {driver.current_url}')
+    # Detectar nombres de campos de usuario/contraseña en el HTML
+    user_field = 'j_username'
+    pass_field = 'j_password'
+    m_user = re.search(r'name="([^"]*(?:user|usuario|login)[^"]*)"', r.text, re.I)
+    m_pass = re.search(r'name="([^"]*(?:pass|password|clave|contrase)[^"]*)"', r.text, re.I)
+    if m_user: user_field = m_user.group(1)
+    if m_pass: pass_field = m_pass.group(1)
+    print(f'  Campos: usuario="{user_field}", password="{pass_field}"')
 
-    if 'login' in driver.current_url.lower():
-        print('  ✗ Redirigido al login — sesión no válida')
-        salvar_debug(driver)
+    # Detectar botón submit
+    btn_name = btn_value = None
+    m_btn = re.search(r'<input[^>]+type=["\']submit["\'][^>]*name="([^"]+)"[^>]*value="([^"]*)"', r.text, re.I)
+    if not m_btn:
+        m_btn = re.search(r'name="([^"]+)"[^>]*value="([^"]*)"[^>]*type=["\']submit["\']', r.text, re.I)
+    if m_btn:
+        btn_name  = m_btn.group(1)
+        btn_value = m_btn.group(2)
+        print(f'  Botón submit: {btn_name}="{btn_value}"')
+
+    post_data = {
+        user_field: SIGMA_USER,
+        pass_field: SIGMA_PASSWORD,
+        'javax.faces.ViewState': viewstate or 'stateless',
+        form_id: form_id,
+    }
+    if btn_name:
+        post_data[btn_name] = btn_value or ''
+
+    sesion.headers.update({
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Referer': URL_LOGIN,
+        'Origin': BASE_URL,
+    })
+
+    try:
+        r2 = sesion.post(URL_LOGIN, data=post_data, timeout=30, allow_redirects=True)
+        url_final = r2.url
+        print(f'  POST login: {r2.status_code} → {url_final}')
+    except Exception as e:
+        print(f'  ✗ Error POST login: {e}')
+        return False
+
+    if 'login' in url_final.lower() and r2.status_code == 200:
+        src = r2.text.lower()
+        if any(x in src for x in ['incorrecto','invalido','invalid','error','wrong','incorrect']):
+            print('  ✗ Credenciales incorrectas')
+            with open('sigma_login_error.html', 'w', encoding='utf-8') as f:
+                f.write(r2.text)
+            return False
+        print('  ⚠ Sigue en login — intentando navegar igual...')
+
+    print('  ✓ Login completado')
+    return True
+
+
+def obtener_monitor(sesion):
+    """Navega a vistaPorTerminal, pasando por el portal si es necesario."""
+    print('📋 Navegando a Monitor de Hardware...')
+
+    try:
+        r = sesion.get(URL_MONITOR, timeout=30)
+        url_final = r.url
+        print(f'  GET monitor: {r.status_code} → {url_final}')
+
+        if 'portal' in url_final.lower() or 'home' in url_final.lower():
+            print('  Portal detectado — buscando link Monitor Hardware...')
+            links = re.findall(r'href=["\']([^"\']*monitorhw[^"\']*)["\']', r.text, re.I)
+            if not links:
+                links = re.findall(r'href=["\']([^"\']*vistaPorTerminal[^"\']*)["\']', r.text, re.I)
+            if links:
+                hw_url = links[0]
+                if not hw_url.startswith('http'):
+                    hw_url = BASE_URL + hw_url
+                print(f'  Link encontrado: {hw_url}')
+                r = sesion.get(hw_url, timeout=30)
+                print(f'  GET hardware: {r.status_code} → {r.url}')
+            else:
+                print('  Link no encontrado, navegando directo...')
+                sesion.headers.update({'Referer': URL_PORTAL})
+                r = sesion.get(URL_MONITOR, timeout=30)
+
+        if 'login' in r.url.lower():
+            print('  ✗ Redirigió al login — sesión inválida')
+            return None
+
+        return r
+
+    except Exception as e:
+        print(f'  ✗ Error navegando a monitor: {e}')
         return None
 
-    # Esperar que cargue la tabla de terminales
+
+def descargar_excel(sesion):
+    """Descarga el Excel desde vistaPorTerminal."""
+    r_monitor = obtener_monitor(sesion)
+    if not r_monitor:
+        return None
+
+    html = r_monitor.text
+    print(f'  Página monitor: {len(html)} chars')
+
+    with open('sigma_monitor_debug.html', 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('  Debug guardado: sigma_monitor_debug.html')
+
+    viewstate = extraer_viewstate(html)
+    form_id   = extraer_form_id(html)
+    print(f'  ViewState monitor: {"OK" if viewstate else "NO ENCONTRADO"}')
+
+    # Buscar ID del botón DESCARGAR/Excel
+    btn_export = None
+    for p in [
+        r'id="([^"]*[Ee]xport[Xx]ls[^"]*)"',
+        r'id="([^"]*[Dd]escargar[^"]*)"',
+        r'id="([^"]*[Ee]xcel[^"]*)"',
+        r'name="([^"]*[Ee]xport[Xx]ls[^"]*)"',
+    ]:
+        m = re.search(p, html)
+        if m:
+            btn_export = m.group(1)
+            print(f'  Botón export: {btn_export}')
+            break
+
+    if not btn_export:
+        print('  ⚠ Usando ID conocido: form:buttonExportXlsTerm')
+        btn_export = 'form:buttonExportXlsTerm'
+
+    # POST JSF para disparar la descarga
+    post_data = {
+        'javax.faces.partial.ajax': 'false',
+        'javax.faces.ViewState': viewstate or 'stateless',
+        form_id: form_id,
+        btn_export: btn_export,
+    }
+
+    sesion.headers.update({
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Referer': URL_MONITOR,
+        'Accept': 'application/vnd.ms-excel,application/octet-stream,*/*',
+    })
+
+    print('  Enviando POST para descargar Excel...')
     try:
-        WebDriverWait(driver, 20).until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, 'table, .rf-dt, [id*="terminal"]'))
-        )
-        print('  ✓ Tabla de terminales cargada')
-    except:
-        print('  ⚠ Tabla no detectada, intentando de todos modos...')
+        r_dl = sesion.post(URL_MONITOR, data=post_data, timeout=60)
+        content_type = r_dl.headers.get('Content-Type', '')
+        content_disp = r_dl.headers.get('Content-Disposition', '')
+        contenido = r_dl.content
+        print(f'  Respuesta: {r_dl.status_code} | {content_type} | {len(contenido)//1024}KB')
 
-    salvar_debug(driver, 'sigma_monitor.html')
+        if len(contenido) < 500:
+            print(f'  ✗ Respuesta muy pequeña: {contenido[:300]}')
+            return None
 
-    # Buscar botón DESCARGAR — el verde con ícono Excel de la captura
-    btn_descargar = None
-    selectores = [
-        'a#form\\:buttonExportXlsTerm',   # ID exacto detectado en SIGMA
-        '[id*="buttonExportXls"]',
-        '[id*="ExportXls"]',
-        '[id*="exportXls"]',
-        'input[value*="DESCARGAR"]',
-        'input[value*="Descargar"]',
-        'a[title*="Excel"]',
-        'a[title*="excel"]',
-        'input[id*="excel"]',
-        'button[id*="excel"]',
-        '.x-excel-btn',
-    ]
+        # Si es HTML, intentar método alternativo
+        if b'<!DOCTYPE' in contenido[:30] or b'<html' in contenido[:30]:
+            print('  Respuesta es HTML — intentando método alternativo...')
+            return _descargar_alternativo(sesion, html, viewstate, form_id)
 
-    for sel in selectores:
+        nombre = 'sigma_export.xls'
+        m = re.search(r'filename[^;=\n]*=[\'"]*([^\'";\n]+)', content_disp)
+        if m: nombre = m.group(1).strip()
+
+        print(f'  ✓ Archivo: {nombre} ({len(contenido)//1024}KB)')
+        return contenido, nombre
+
+    except Exception as e:
+        print(f'  ✗ Error descargando: {e}')
+        return None
+
+
+def _descargar_alternativo(sesion, html_monitor, viewstate, form_id):
+    """Método alternativo: recopilar todos los campos hidden y probar IDs del botón."""
+    print('  [Alt] Recopilando todos los campos hidden...')
+
+    # Todos los inputs hidden
+    hidden = {}
+    for m in re.finditer(
+        r'<input[^>]+type=["\']hidden["\'][^>]*name="([^"]+)"[^>]*value="([^"]*)"',
+        html_monitor, re.I
+    ):
+        hidden[m.group(1)] = m.group(2)
+    for m in re.finditer(
+        r'<input[^>]+name="([^"]+)"[^>]*type=["\']hidden["\'][^>]*value="([^"]*)"',
+        html_monitor, re.I
+    ):
+        hidden[m.group(1)] = m.group(2)
+    print(f'  [Alt] Hidden fields: {list(hidden.keys())}')
+
+    # Candidatos a botón export
+    btn_ids = re.findall(r'id="([^"]*(?:[Ee]xport|[Dd]escargar|[Ee]xcel)[^"]*)"', html_monitor)
+    btn_ids = btn_ids or ['form:buttonExportXlsTerm', 'j_idt_exportXls']
+    print(f'  [Alt] Candidatos botón: {btn_ids}')
+
+    for btn_id in btn_ids:
+        post_data = dict(hidden)
+        post_data[btn_id] = btn_id
+        if 'javax.faces.ViewState' not in post_data:
+            post_data['javax.faces.ViewState'] = viewstate or 'stateless'
+
         try:
-            elems = driver.find_elements(By.CSS_SELECTOR, sel)
-            for e in elems:
-                if e.is_displayed():
-                    btn_descargar = e
-                    print(f'  ✓ Botón DESCARGAR encontrado: {e.tag_name} — val="{e.get_attribute("value")}" id="{e.get_attribute("id")}"')
-                    break
-            if btn_descargar: break
-        except: pass
+            r = sesion.post(URL_MONITOR, data=post_data, timeout=60)
+            contenido = r.content
+            ct = r.headers.get('Content-Type', '')
+            print(f'  [Alt] {btn_id}: {r.status_code} | {ct} | {len(contenido)//1024}KB')
 
-    # Si no encontró, buscar por texto visible
-    if not btn_descargar:
-        print('  Buscando por texto visible...')
-        for tag in ['input','button','a','span','div']:
-            elems = driver.find_elements(By.TAG_NAME, tag)
-            for e in elems:
-                try:
-                    txt = (e.text + ' ' + (e.get_attribute('value') or '') + ' ' + (e.get_attribute('title') or '')).upper()
-                    if 'DESCARGAR' in txt or 'EXCEL' in txt or 'EXPORTAR' in txt:
-                        if e.is_displayed():
-                            btn_descargar = e
-                            print(f'  ✓ Botón por texto: <{tag}> "{txt[:40]}"')
-                            break
-                except: pass
-            if btn_descargar: break
-
-    # Intentar por ID exacto via JavaScript como último recurso
-    if not btn_descargar:
-        print('  Intentando por ID exacto via JavaScript...')
-        try:
-            driver.execute_script(
-                "document.getElementById('form:buttonExportXlsTerm').click();"
-            )
-            print('  ✓ Click via JS en form:buttonExportXlsTerm')
-            # Esperar descarga directamente
-            time.sleep(3)
-            despues2 = set(glob.glob(os.path.join(download_dir, '*.xls*')) +
-                           glob.glob(os.path.join(download_dir, '*.csv')))
-            nuevos2 = {f for f in despues2 - antes if not f.endswith('.crdownload')}
-            if nuevos2:
-                archivo2 = list(nuevos2)[0]
-                print(f'  ✓ Descargado: {os.path.basename(archivo2)} ({os.path.getsize(archivo2)//1024} KB)')
-                with open(archivo2,'rb') as fh:
-                    return fh.read(), os.path.basename(archivo2)
+            if len(contenido) > 500 and b'<html' not in contenido[:50]:
+                nombre = 'sigma_export_alt.xls'
+                m = re.search(r'filename[^;=\n]*=[\'"]*([^\'";\n]+)',
+                              r.headers.get('Content-Disposition', ''))
+                if m: nombre = m.group(1).strip()
+                print(f'  [Alt] ✓ Descargado: {nombre}')
+                return contenido, nombre
         except Exception as e:
-            print(f'  JS click falló: {e}')
+            print(f'  [Alt] Error {btn_id}: {e}')
 
-    if not btn_descargar:
-        print('  ✗ No se encontró el botón DESCARGAR')
-        print('  Elementos interactivos visibles:')
-        for tag in ['input','button','a']:
-            for e in driver.find_elements(By.TAG_NAME, tag)[:8]:
-                try:
-                    if e.is_displayed():
-                        print(f'    <{tag}> id="{e.get_attribute("id")}" val="{e.get_attribute("value")}" txt="{e.text[:30]}"')
-                except: pass
-        return None
-
-    # Click en descargar
-    print('  Clickeando DESCARGAR...')
-    try:
-        driver.execute_script("arguments[0].click();", btn_descargar)
-    except:
-        btn_descargar.click()
-
-    # Esperar archivo nuevo en el directorio
-    print('  Esperando descarga...')
-    for i in range(20):
-        time.sleep(2)
-        despues = set(glob.glob(os.path.join(download_dir, '*.xls*')) +
-                      glob.glob(os.path.join(download_dir, '*.csv')))
-        nuevos = despues - antes
-        # Ignorar archivos en progreso (.crdownload)
-        nuevos = {f for f in nuevos if not f.endswith('.crdownload')}
-        if nuevos:
-            archivo = list(nuevos)[0]
-            size = os.path.getsize(archivo)
-            print(f'  ✓ Descargado: {os.path.basename(archivo)} ({size//1024} KB)')
-            with open(archivo, 'rb') as f:
-                return f.read(), os.path.basename(archivo)
-        print(f'  Esperando... {(i+1)*2}s')
-
-    print('  ✗ Timeout — no apareció el archivo descargado')
+    print('  [Alt] ✗ No se pudo descargar')
     return None
+
 
 def procesar_excel(resultado):
     contenido, nombre = resultado
     print(f'  Procesando: {nombre}')
     data = io.BytesIO(contenido)
-    inicio = contenido[:100]
 
     df = None
-    # HTML disfrazado de Excel (muy común en JSF)
-    if b'<' in inicio[:10] or b'html' in inicio.lower():
+    if b'<' in contenido[:10] or b'html' in contenido[:20].lower():
         print('  Formato: HTML')
         try:
             tablas = pd.read_html(io.BytesIO(contenido), encoding='latin1')
@@ -307,19 +339,24 @@ def procesar_excel(resultado):
     if df is None:
         raise ValueError('No se pudo parsear el archivo')
 
-    # Normalizar nombres de columnas
     df.columns = [str(c).strip() for c in df.columns]
-    print(f'  {len(df)} filas | Cols: {list(df.columns)[:6]}')
+    print(f'  {len(df)} filas | Cols: {list(df.columns)[:8]}')
 
     estado_atms = {}
     col_terminal = next((c for c in df.columns if 'terminal' in c.lower() or 'nro' in c.lower()), df.columns[0])
     col_estado   = next((c for c in df.columns if 'estado' in c.lower() and 'fisic' in c.lower()), None)
-    col_falla    = next((c for c in df.columns if 'falla' in c.lower()), None)
+    if not col_estado:
+        col_estado = next((c for c in df.columns if 'estado' in c.lower()), None)
+    col_falla    = next((c for c in df.columns if 'falla' in c.lower() and 'principal' in c.lower()), None)
+    if not col_falla:
+        col_falla = next((c for c in df.columns if 'falla' in c.lower()), None)
     col_fecha    = next((c for c in df.columns if 'fecha' in c.lower() and 'fisic' in c.lower()), None)
+    if not col_fecha:
+        col_fecha = next((c for c in df.columns if 'fecha' in c.lower() and 'falla' in c.lower()), None)
     col_conect   = next((c for c in df.columns if 'conectiv' in c.lower()), None)
     col_carga    = next((c for c in df.columns if 'carga' in c.lower()), None)
 
-    print(f'  Columnas mapeadas: terminal={col_terminal}, estado={col_estado}, falla={col_falla}')
+    print(f'  Columnas: terminal={col_terminal} | estado={col_estado} | falla={col_falla}')
 
     for _, row in df.iterrows():
         terminal = str(row[col_terminal]).strip().lstrip('0')
@@ -344,6 +381,7 @@ def procesar_excel(resultado):
         }
     return estado_atms
 
+
 def generar_json(estado_atms, ruta='estado_atms.json'):
     ARG = timezone(timedelta(hours=-3))
     ahora_dt = datetime.now(ARG)
@@ -362,6 +400,7 @@ def generar_json(estado_atms, ruta='estado_atms.json'):
     for label, count in sorted(resumen.items(), key=lambda x: -x[1]):
         print(f'  {iconos.get(label,"•")} {label:<22} {count}')
 
+
 def main():
     sep = '=' * 56
     print(f'\n{sep}')
@@ -373,24 +412,26 @@ def main():
         print('✗ Configurá SIGMA_USER y SIGMA_PASSWORD en GitHub Secrets.')
         exit(1)
 
-    driver = crear_driver()
-    try:
-        if not login(driver):
-            exit(1)
-        resultado = descargar_excel(driver)
-        if not resultado:
-            exit(1)
-        print('\n⚙️  Procesando archivo...')
-        estado_atms = procesar_excel(resultado)
-        if not estado_atms:
-            print('✗ Sin datos válidos.')
-            exit(1)
-        generar_json(estado_atms)
-        print(f'\n{sep}')
-        print('  ✅  COMPLETADO')
-        print(f'{sep}\n')
-    finally:
-        driver.quit()
+    sesion = crear_sesion()
+    if not login(sesion):
+        exit(1)
+
+    resultado = descargar_excel(sesion)
+    if not resultado:
+        print('✗ No se pudo descargar el Excel de SIGMA.')
+        exit(1)
+
+    print('\n⚙️  Procesando archivo...')
+    estado_atms = procesar_excel(resultado)
+    if not estado_atms:
+        print('✗ Sin datos válidos.')
+        exit(1)
+
+    generar_json(estado_atms)
+    print(f'\n{sep}')
+    print('  ✅  COMPLETADO')
+    print(f'{sep}\n')
+
 
 if __name__ == '__main__':
     main()
