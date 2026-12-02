@@ -1,15 +1,54 @@
 {
-  "actualizado": "Martes 01/12/2026 10:30hs",
-  "total_tickets": 4,
-  "atms_con_tickets": 4,
+  "actualizado": "Miércoles 02/12/2026 08:47hs",
+  "total_tickets": 6,
+  "atms_con_tickets": 6,
   "tickets": {
+    "6355": [
+      {
+        "key": "SIT-58243",
+        "atm_id": 6355,
+        "resumen": "ATM 6355 - Diebold - Huinganco - falla dispenser, HW error, envia muchos billetes al divert. ",
+        "desc": "Diebold - Huinganco - falla dispenser, HW error, envia muchos billetes al divert.",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "01/12/2026 11:08",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58243"
+      }
+    ],
+    "5331": [
+      {
+        "key": "SIT-58238",
+        "atm_id": 5331,
+        "resumen": "ATM 5331 - DN 200 - Plottier - falla de lectora, se pone inoperativo el cajero. ",
+        "desc": "DN 200 - Plottier - falla de lectora, se pone inoperativo el cajero.",
+        "estado": "En progreso",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "01/12/2026 10:52",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58238"
+      }
+    ],
+    "9612": [
+      {
+        "key": "SIT-58234",
+        "atm_id": 9612,
+        "resumen": "ATM 9612 - wincor -depositario - diferencias en depositos ",
+        "desc": "wincor -depositario - diferencias en depositos",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "01/12/2026 10:23",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58234"
+      }
+    ],
     "5314": [
       {
         "key": "SIT-58218",
         "atm_id": 5314,
         "resumen": "ATM 5314 - Wincor - Alcorta - Sistema operativo. Falla botón de SOP.",
         "desc": "Wincor - Alcorta - Sistema operativo. Falla botón de SOP.",
-        "estado": "En progreso",
+        "estado": "Pendiente proveedor",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "01/12/2026 09:07",
@@ -29,26 +68,13 @@
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58111"
       }
     ],
-    "6359": [
-      {
-        "key": "SIT-58108",
-        "atm_id": 6359,
-        "resumen": "ATM 6359 - Wincor - Gral. Roca - Dispensador de dinero. Error en el mecanismo",
-        "desc": "Wincor - Gral. Roca - Dispensador de dinero. Error en el mecanismo",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "30/11/2026 08:13",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58108"
-      }
-    ],
     "9655": [
       {
         "key": "SIT-58016",
         "atm_id": 9655,
         "resumen": "ATM 9655 - Wincor - Villa la Angostura - Sistema Operativo. No inicia.",
         "desc": "Wincor - Villa la Angostura - Sistema Operativo. No inicia.",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "27/11/2026 09:08",
