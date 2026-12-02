@@ -2,7 +2,7 @@ name: Actualizar Estado ATMs
 
 on:
   schedule:
-    - cron: '0 * * * *'      # cada hora — SIGMA + Jira
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,18 +22,7 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependencias
-        run: |
-          pip install --break-system-packages \
-            selenium webdriver-manager \
-            pandas xlrd openpyxl lxml html5lib \
-            requests
-
-      - name: Ejecutar agente SIGMA
-        env:
-          SIGMA_USER:     ${{ secrets.SIGMA_USER }}
-          SIGMA_PASSWORD: ${{ secrets.SIGMA_PASSWORD }}
-        run: python agente_sigma.py
-        continue-on-error: true
+        run: pip install --break-system-packages requests
 
       - name: Ejecutar agente Jira
         env:
@@ -46,15 +35,18 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
-          git add -A -- estado_atms.json tickets_atms.json || true
+          git add -A -- tickets_atms.json || true
           if git diff --staged --quiet; then
             echo "Sin cambios"
-          else
-            git commit -m "Auto: actualizar estado ATMs y tickets Jira [skip ci]"
-            for i in 1 2 3; do
-              git push && break
-              echo "Push fallido (intento $i), rebasando..."
-              git pull --rebase origin main
-            done
+            exit 0
           fi
+          git stash
+          git pull --rebase origin main
+          git stash pop
+          git add -A -- tickets_atms.json || true
+          git commit -m "Auto: actualizar tickets Jira [skip ci]"
+          for i in 1 2 3; do
+            git push && break
+            echo "Push fallido (intento $i), rebasando..."
+            git pull --rebase origin main
+          done
