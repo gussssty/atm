@@ -42,18 +42,16 @@ jobs:
         run: python agente_jira.py
         continue-on-error: true
 
-          - name: Commitear tickets_atms.json actualizado
+      - name: Commitear JSONs actualizados
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main
-          if [ -f tickets_atms.json ]; then
-            git add tickets_atms.json
-          fi
+          git add -A -- estado_atms.json tickets_atms.json || true
           if git diff --staged --quiet; then
-            echo "Sin cambios en tickets_atms.json"
+            echo "Sin cambios"
           else
-            git commit -m "Auto: actualizar tickets Jira [skip ci]"
+            git commit -m "Auto: actualizar estado ATMs y tickets Jira [skip ci]"
             for i in 1 2 3; do
               git push && break
               echo "Push fallido (intento $i), rebasando..."
