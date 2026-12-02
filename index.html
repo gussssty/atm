@@ -325,7 +325,7 @@ const ESTADO_ORDER = ['OK','ADVERTENCIA','INSUMOS','NO PAGA','DEPOSITO','FUERA D
 
 function colorEstado(estado){
   const s = (estado||'').toUpperCase();
-  if(s==='FUERA DE SERVICIO' || s==='NO PAGA') return '#E53935'; // rojo
+  if(s==='FUERA DE SERVICIO' || s==='NO PAGA' || s==='NO DISPENSA') return '#E53935'; // rojo
   return '#43A047'; // verde para OK, ADVERTENCIA, INSUMOS, DEPOSITO
 }
 
@@ -404,8 +404,13 @@ function cargarEstado(){
       Object.entries(data.atms).forEach(([id,est])=>{ SIGMA[parseInt(id)]=est; });
       // Actualizar banner
       const res = data.resumen || {};
-      const operativos  = (res['Operativo']||0)+(res['Advertencia']||0)+(res['Sin insumos']||0)+(res['Falla depósito']||0);
-      const conProblema = (res['No dispensa']||0)+(res['Fuera de servicio']||0);
+      // Sumar todos los estados — el total debe coincidir con el índice
+      let operativos=0, conProblema=0;
+      Object.entries(res).forEach(([k,v])=>{
+        const ku = k.toUpperCase();
+        if(ku==='FUERA DE SERVICIO' || ku==='NO PAGA' || ku==='NO DISPENSA') conProblema+=v;
+        else operativos+=v;
+      });
       document.getElementById('sb-ok').textContent  = operativos+' Operativos';
       document.getElementById('sb-fds').textContent = conProblema+' Con problemas';
       document.getElementById('sigma-ts').textContent = '⏱ ' + (data.actualizado||'Sin datos');
@@ -493,17 +498,37 @@ function rolCls(rol){
   if(r.includes('ger')||r.includes('resp')) return 'ger';
   return 'otro';
 }
+// Jitter determinístico: separa ATMs con coords idénticas sin moverlos lejos
+// Agrupa por lat+lon y distribuye en espiral alrededor del centro
+const _jitterMap = new Map();
+function jitterCoords(lat, lon, atmId){
+  const key = `${lat.toFixed(6)},${lon.toFixed(6)}`;
+  if(!_jitterMap.has(key)) _jitterMap.set(key, []);
+  const grupo = _jitterMap.get(key);
+  const idx = grupo.indexOf(atmId);
+  const pos = idx >= 0 ? idx : (grupo.push(atmId), grupo.length - 1);
+  if(pos === 0) return [lat, lon]; // el primero queda en el centro
+  // Radio ~18m en grados, distribuye en anillo
+  const angStep = (2 * Math.PI) / Math.max(pos, 6);
+  const ring = Math.ceil(pos / 6);
+  const ang  = (pos - 1) * angStep;
+  const r    = ring * 0.000160; // ~18m por anillo
+  return [lat + r * Math.cos(ang), lon + r * Math.sin(ang)];
+}
+
 function crearMk(atm){
   if(!atm.lat||!atm.lon) return null;
   const bgCol = colorAtm(atm.id);
   const ico=L.divIcon({className:'',
     html:`<div class="mk" style="background:${bgCol};color:#000;border-color:rgba(0,0,0,.25)">${atm.id}</div>`,
     iconAnchor:[20,10]});
-  const mk=L.marker([atm.lat,atm.lon],{icon:ico}).on('click',()=>sel(atm));
+  const [jLat, jLon] = jitterCoords(atm.lat, atm.lon, atm.id);
+  const mk=L.marker([jLat,jLon],{icon:ico}).on('click',()=>sel(atm));
   mk._d=atm; return mk;
 }
 function renderMks(lista){
   lg.clearLayers(); mks=[];
+  _jitterMap.clear(); // resetear al re-renderizar para recalcular posiciones
   lista.forEach(a=>{
     const mk=crearMk(a);
     if(mk){ mk.addTo(lg); mks.push(mk); }
@@ -565,7 +590,8 @@ function filtrar(){
     // Filtro por estado SIGMA
     if(filtroEstadoActivo){
       const e = SIGMA[a.id];
-      const esProblema = e && (e.estado==='FUERA DE SERVICIO' || e.estado==='NO PAGA');
+      const eu = e ? (e.estado||'').toUpperCase() : '';
+      const esProblema = e && (eu==='FUERA DE SERVICIO' || eu==='NO PAGA' || eu==='NO DISPENSA');
       const esOk       = !e || !esProblema;
       const tieneTicket = !!(JIRA[a.id] && JIRA[a.id].length);
       if(filtroEstadoActivo==='ok'     && !esOk)       return false;
