@@ -1,45 +1,97 @@
 {
-  "actualizado": "Miércoles 02/12/2026 08:47hs",
-  "total_tickets": 6,
-  "atms_con_tickets": 6,
+  "actualizado": "Jueves 03/12/2026 10:15hs",
+  "total_tickets": 9,
+  "atms_con_tickets": 9,
   "tickets": {
+    "9651": [
+      {
+        "key": "SIT-58441",
+        "atm_id": 9651,
+        "resumen": "ATM 9651 - Diebold - Chihuidos - Dispensador de dinero. Reiteradas fallas.",
+        "desc": "Diebold - Chihuidos - Dispensador de dinero. Reiteradas fallas.",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "03/12/2026 09:05",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58441"
+      }
+    ],
+    "6367": [
+      {
+        "key": "SIT-58436",
+        "atm_id": 6367,
+        "resumen": "ATM 6367 - NCR - Bajada del Agrio - falla dispenser, falla modulo 4, inoperativo. ",
+        "desc": "NCR - Bajada del Agrio - falla dispenser, falla modulo 4, inoperativo.",
+        "estado": "En espera del cliente",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "03/12/2026 08:31",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58436"
+      }
+    ],
+    "9636": [
+      {
+        "key": "SIT-58434",
+        "atm_id": 9636,
+        "resumen": "ATM 9636 - Diebold - Aguada San Roque - Sistema operativo. No inicia. ",
+        "desc": "Diebold - Aguada San Roque - Sistema operativo. No inicia.",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "03/12/2026 08:28",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58434"
+      }
+    ],
+    "21224": [
+      {
+        "key": "SIT-58409",
+        "atm_id": 21224,
+        "resumen": "ATM 21224 - DN 200 - Suc. Rodhe - falla impresora de ticket, se traba el papel al querer imprimir Tkt.",
+        "desc": "DN 200 - Suc. Rodhe - falla impresora de ticket, se traba el papel al querer imprimir Tkt.",
+        "estado": "En progreso",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "02/12/2026 15:03",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58409"
+      }
+    ],
+    "9608": [
+      {
+        "key": "SIT-58397",
+        "atm_id": 9608,
+        "resumen": "ATM 9608 - Wincor  - Plaza Area Centro  - Deposito inteligente ",
+        "desc": "Wincor  - Plaza Area Centro  - Deposito inteligente",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "02/12/2026 14:16",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58397"
+      }
+    ],
+    "9668": [
+      {
+        "key": "SIT-58353",
+        "atm_id": 9668,
+        "resumen": "ATM 9668 - Wincor - Sapere - Falla dispenser, falla modulo 4, no funciona. ",
+        "desc": "Wincor - Sapere - Falla dispenser, falla modulo 4, no funciona.",
+        "estado": "En espera del cliente",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "02/12/2026 10:08",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58353"
+      }
+    ],
     "6355": [
       {
         "key": "SIT-58243",
         "atm_id": 6355,
         "resumen": "ATM 6355 - Diebold - Huinganco - falla dispenser, HW error, envia muchos billetes al divert. ",
         "desc": "Diebold - Huinganco - falla dispenser, HW error, envia muchos billetes al divert.",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "01/12/2026 11:08",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58243"
-      }
-    ],
-    "5331": [
-      {
-        "key": "SIT-58238",
-        "atm_id": 5331,
-        "resumen": "ATM 5331 - DN 200 - Plottier - falla de lectora, se pone inoperativo el cajero. ",
-        "desc": "DN 200 - Plottier - falla de lectora, se pone inoperativo el cajero.",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "01/12/2026 10:52",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58238"
-      }
-    ],
-    "9612": [
-      {
-        "key": "SIT-58234",
-        "atm_id": 9612,
-        "resumen": "ATM 9612 - wincor -depositario - diferencias en depositos ",
-        "desc": "wincor -depositario - diferencias en depositos",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "01/12/2026 10:23",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58234"
       }
     ],
     "5314": [
@@ -48,7 +100,7 @@
         "atm_id": 5314,
         "resumen": "ATM 5314 - Wincor - Alcorta - Sistema operativo. Falla botón de SOP.",
         "desc": "Wincor - Alcorta - Sistema operativo. Falla botón de SOP.",
-        "estado": "Pendiente proveedor",
+        "estado": "En espera del cliente",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "01/12/2026 09:07",
@@ -61,24 +113,11 @@
         "atm_id": 2527,
         "resumen": "ATM 2527 - DN - Rincón de los Sauces - Sistema operativo. No pudieron cargar el S.O en el momento de la instalación del Cajero",
         "desc": "DN - Rincón de los Sauces - Sistema operativo. No pudieron cargar el S.O en el momento de la instalación del Cajero",
-        "estado": "En espera del cliente",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "30/11/2026 08:19",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58111"
-      }
-    ],
-    "9655": [
-      {
-        "key": "SIT-58016",
-        "atm_id": 9655,
-        "resumen": "ATM 9655 - Wincor - Villa la Angostura - Sistema Operativo. No inicia.",
-        "desc": "Wincor - Villa la Angostura - Sistema Operativo. No inicia.",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "27/11/2026 09:08",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58016"
       }
     ]
   }
