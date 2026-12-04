@@ -1,8 +1,21 @@
 {
-  "actualizado": "Jueves 03/12/2026 10:15hs",
+  "actualizado": "Viernes 04/12/2026 05:27hs",
   "total_tickets": 9,
   "atms_con_tickets": 9,
   "tickets": {
+    "21228": [
+      {
+        "key": "SIT-58506",
+        "atm_id": 21228,
+        "resumen": "ATM 21228 - NCR - Plottier - Teclado PIN PAD. Error de teclado",
+        "desc": "NCR - Plottier - Teclado PIN PAD. Error de teclado",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "03/12/2026 14:48",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58506"
+      }
+    ],
     "9651": [
       {
         "key": "SIT-58441",
@@ -48,7 +61,7 @@
         "atm_id": 21224,
         "resumen": "ATM 21224 - DN 200 - Suc. Rodhe - falla impresora de ticket, se traba el papel al querer imprimir Tkt.",
         "desc": "DN 200 - Suc. Rodhe - falla impresora de ticket, se traba el papel al querer imprimir Tkt.",
-        "estado": "En progreso",
+        "estado": "Pendiente proveedor",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "02/12/2026 15:03",
@@ -79,19 +92,6 @@
         "prioridad": "Alta",
         "creado": "02/12/2026 10:08",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58353"
-      }
-    ],
-    "6355": [
-      {
-        "key": "SIT-58243",
-        "atm_id": 6355,
-        "resumen": "ATM 6355 - Diebold - Huinganco - falla dispenser, HW error, envia muchos billetes al divert. ",
-        "desc": "Diebold - Huinganco - falla dispenser, HW error, envia muchos billetes al divert.",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "01/12/2026 11:08",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58243"
       }
     ],
     "5314": [
