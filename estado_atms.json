@@ -1,11 +1,11 @@
 {
-  "actualizado": "Viernes 04/12/2026 00:00hs",
+  "actualizado": "Viernes 04/12/2026 01:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 67,
+    "Operativo": 66,
     "Advertencia": 74,
     "Sin insumos": 39,
-    "No dispensa": 14,
+    "No dispensa": 15,
     "Falla depósito": 4,
     "Fuera de servicio": 8
   },
@@ -247,6 +247,18 @@
       "falla_corta": "Vacio",
       "falla_cat": "Cartuchos",
       "fecha": "03/12/2026 18:41",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
+    "6359": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Cartuchos - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Cartuchos",
+      "fecha": "04/12/2026 00:01",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -1378,18 +1390,6 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
-    "6359": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "03/12/2026 19:38",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
     "6354": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -1567,6 +1567,18 @@
       "falla_corta": "Advertencia",
       "falla_cat": "Lectora",
       "fecha": "03/12/2026 13:32",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
+    "2540": {
+      "estado": "ADVERTENCIA",
+      "label": "Advertencia",
+      "color": "#43A047",
+      "icono": "⚠",
+      "falla": "Lectora - Advertencia",
+      "falla_corta": "Advertencia",
+      "falla_cat": "Lectora",
+      "fecha": "04/12/2026 00:27",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -2335,18 +2347,6 @@
       "falla_corta": "nan",
       "falla_cat": "",
       "fecha": "03/12/2026 13:19",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
-    "2540": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "03/12/2026 12:21",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
