@@ -1,19 +1,19 @@
 {
-  "actualizado": "Viernes 04/12/2026 05:27hs",
-  "total_tickets": 9,
-  "atms_con_tickets": 9,
+  "actualizado": "Viernes 04/12/2026 14:41hs",
+  "total_tickets": 4,
+  "atms_con_tickets": 4,
   "tickets": {
-    "21228": [
+    "9628": [
       {
-        "key": "SIT-58506",
-        "atm_id": 21228,
-        "resumen": "ATM 21228 - NCR - Plottier - Teclado PIN PAD. Error de teclado",
-        "desc": "NCR - Plottier - Teclado PIN PAD. Error de teclado",
-        "estado": "Pendiente proveedor",
+        "key": "SIT-58522",
+        "atm_id": 9628,
+        "resumen": "ATM 9628 - NCR - El Cholar - Dispensador de dinero. Envía muchos billetes a la purga.",
+        "desc": "NCR - El Cholar - Dispensador de dinero. Envía muchos billetes a la purga.",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
-        "creado": "03/12/2026 14:48",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58506"
+        "creado": "04/12/2026 08:10",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58522"
       }
     ],
     "9651": [
@@ -35,7 +35,7 @@
         "atm_id": 6367,
         "resumen": "ATM 6367 - NCR - Bajada del Agrio - falla dispenser, falla modulo 4, inoperativo. ",
         "desc": "NCR - Bajada del Agrio - falla dispenser, falla modulo 4, inoperativo.",
-        "estado": "En espera del cliente",
+        "estado": "Pendiente proveedor",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "03/12/2026 08:31",
@@ -53,71 +53,6 @@
         "prioridad": "Alta",
         "creado": "03/12/2026 08:28",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58434"
-      }
-    ],
-    "21224": [
-      {
-        "key": "SIT-58409",
-        "atm_id": 21224,
-        "resumen": "ATM 21224 - DN 200 - Suc. Rodhe - falla impresora de ticket, se traba el papel al querer imprimir Tkt.",
-        "desc": "DN 200 - Suc. Rodhe - falla impresora de ticket, se traba el papel al querer imprimir Tkt.",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "02/12/2026 15:03",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58409"
-      }
-    ],
-    "9608": [
-      {
-        "key": "SIT-58397",
-        "atm_id": 9608,
-        "resumen": "ATM 9608 - Wincor  - Plaza Area Centro  - Deposito inteligente ",
-        "desc": "Wincor  - Plaza Area Centro  - Deposito inteligente",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "02/12/2026 14:16",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58397"
-      }
-    ],
-    "9668": [
-      {
-        "key": "SIT-58353",
-        "atm_id": 9668,
-        "resumen": "ATM 9668 - Wincor - Sapere - Falla dispenser, falla modulo 4, no funciona. ",
-        "desc": "Wincor - Sapere - Falla dispenser, falla modulo 4, no funciona.",
-        "estado": "En espera del cliente",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "02/12/2026 10:08",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58353"
-      }
-    ],
-    "5314": [
-      {
-        "key": "SIT-58218",
-        "atm_id": 5314,
-        "resumen": "ATM 5314 - Wincor - Alcorta - Sistema operativo. Falla botón de SOP.",
-        "desc": "Wincor - Alcorta - Sistema operativo. Falla botón de SOP.",
-        "estado": "En espera del cliente",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "01/12/2026 09:07",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58218"
-      }
-    ],
-    "2527": [
-      {
-        "key": "SIT-58111",
-        "atm_id": 2527,
-        "resumen": "ATM 2527 - DN - Rincón de los Sauces - Sistema operativo. No pudieron cargar el S.O en el momento de la instalación del Cajero",
-        "desc": "DN - Rincón de los Sauces - Sistema operativo. No pudieron cargar el S.O en el momento de la instalación del Cajero",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "30/11/2026 08:19",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58111"
       }
     ]
   }
