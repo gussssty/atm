@@ -1,10 +1,10 @@
 {
-  "actualizado": "Sábado 05/12/2026 22:00hs",
+  "actualizado": "Sábado 05/12/2026 23:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 54,
-    "Advertencia": 93,
-    "Sin insumos": 33,
+    "Advertencia": 92,
+    "Sin insumos": 34,
     "No dispensa": 12,
     "Falla depósito": 5,
     "Fuera de servicio": 9
@@ -246,9 +246,9 @@
       "falla": "Dispensador - Fuera de Servicio",
       "falla_corta": "Fuera de Servicio",
       "falla_cat": "Dispensador",
-      "fecha": "05/12/2026 20:29",
+      "fecha": "05/12/2026 22:35",
       "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
+      "carga": "INICIO DE CARGA"
     },
     "2513": {
       "estado": "NO PAGA",
@@ -354,7 +354,7 @@
       "falla": "Hopper 1 - Vacio",
       "falla_corta": "Vacio",
       "falla_cat": "Hopper 1",
-      "fecha": "01/12/2026 20:59",
+      "fecha": "05/12/2026 22:15",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -609,6 +609,18 @@
       "fecha": "04/12/2026 12:06",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
+    },
+    "5334": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 1 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 1",
+      "fecha": "05/12/2026 22:17",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "5331": {
       "estado": "INSUMOS",
@@ -1485,18 +1497,6 @@
       "fecha": "04/12/2026 13:04",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
-    },
-    "5334": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "03/12/2026 23:53",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
     },
     "5332": {
       "estado": "ADVERTENCIA",
@@ -2382,7 +2382,7 @@
       "falla": "nan",
       "falla_corta": "nan",
       "falla_cat": "",
-      "fecha": "04/12/2026 14:07",
+      "fecha": "05/12/2026 22:30",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
