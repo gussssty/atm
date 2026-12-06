@@ -1,13 +1,13 @@
 {
-  "actualizado": "Domingo 06/12/2026 00:00hs",
+  "actualizado": "Domingo 06/12/2026 01:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 53,
     "Advertencia": 92,
     "Sin insumos": 35,
-    "No dispensa": 12,
+    "No dispensa": 11,
     "Falla depósito": 5,
-    "Fuera de servicio": 9
+    "Fuera de servicio": 10
   },
   "atms": {
     "21227": {
@@ -117,6 +117,18 @@
       "fecha": "04/12/2026 20:47",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
+    },
+    "2513": {
+      "estado": "FUERA DE SERVICIO",
+      "label": "Fuera de servicio",
+      "color": "#E53935",
+      "icono": "✗",
+      "falla": "Lectora - Fuera de Servicio",
+      "falla_corta": "Fuera de Servicio",
+      "falla_cat": "Lectora",
+      "fecha": "06/12/2026 00:26",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
     },
     "9698": {
       "estado": "NO PAGA",
@@ -249,18 +261,6 @@
       "fecha": "05/12/2026 22:35",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
-    },
-    "2513": {
-      "estado": "NO PAGA",
-      "label": "No dispensa",
-      "color": "#E53935",
-      "icono": "💸",
-      "falla": "Cartuchos - Vacio",
-      "falla_corta": "Vacio",
-      "falla_cat": "Cartuchos",
-      "fecha": "05/12/2026 16:43",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
     },
     "21228": {
       "estado": "DEPOSITO",
