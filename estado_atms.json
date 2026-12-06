@@ -1,11 +1,11 @@
 {
-  "actualizado": "Domingo 06/12/2026 15:00hs",
+  "actualizado": "Domingo 06/12/2026 16:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 49,
-    "Advertencia": 96,
-    "Sin insumos": 34,
-    "No dispensa": 12,
+    "Operativo": 48,
+    "Advertencia": 97,
+    "Sin insumos": 33,
+    "No dispensa": 13,
     "Falla depósito": 5,
     "Fuera de servicio": 10
   },
@@ -213,6 +213,18 @@
       "fecha": "06/12/2026 13:00",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
+    },
+    "6390": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Cartuchos - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Cartuchos",
+      "fecha": "06/12/2026 15:23",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
     },
     "6389": {
       "estado": "NO PAGA",
@@ -537,18 +549,6 @@
       "fecha": "05/12/2026 13:35",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
-    },
-    "6390": {
-      "estado": "INSUMOS",
-      "label": "Sin insumos",
-      "color": "#43A047",
-      "icono": "📦",
-      "falla": "Hopper 1 - Vacio",
-      "falla_corta": "Vacio",
-      "falla_cat": "Hopper 1",
-      "fecha": "05/12/2026 20:33",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
     },
     "6375": {
       "estado": "INSUMOS",
@@ -1354,6 +1354,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "9608": {
+      "estado": "ADVERTENCIA",
+      "label": "Advertencia",
+      "color": "#43A047",
+      "icono": "⚠",
+      "falla": "Lectora - Advertencia",
+      "falla_corta": "Advertencia",
+      "falla_cat": "Lectora",
+      "fecha": "06/12/2026 15:10",
+      "conectiv": "TCP/IP",
+      "carga": "CARGA ABORTADA !!"
+    },
     "9605": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -2121,18 +2133,6 @@
       "fecha": "04/12/2026 11:36",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
-    },
-    "9608": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "06/12/2026 12:41",
-      "conectiv": "TCP/IP",
-      "carga": "CARGA ABORTADA !!"
     },
     "6399": {
       "estado": "OK",
