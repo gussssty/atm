@@ -1,11 +1,11 @@
 {
-  "actualizado": "Domingo 06/12/2026 21:00hs",
+  "actualizado": "Domingo 06/12/2026 22:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 48,
-    "Advertencia": 92,
+    "Advertencia": 91,
     "Sin insumos": 36,
-    "No dispensa": 15,
+    "No dispensa": 16,
     "Falla depósito": 5,
     "Fuera de servicio": 10
   },
@@ -213,6 +213,18 @@
       "fecha": "04/12/2026 16:09",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
+    },
+    "9612": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Dispensador - Fuera de Servicio",
+      "falla_corta": "Fuera de Servicio",
+      "falla_cat": "Dispensador",
+      "fecha": "06/12/2026 21:46",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "9607": {
       "estado": "NO PAGA",
@@ -1330,18 +1342,6 @@
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
-    "9612": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "04/12/2026 15:06",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
-    },
     "9608": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -2382,9 +2382,9 @@
       "falla": "nan",
       "falla_corta": "nan",
       "falla_cat": "",
-      "fecha": "04/12/2026 10:25",
+      "fecha": "06/12/2026 21:58",
       "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
+      "carga": "INICIO DE CARGA"
     },
     "2540": {
       "estado": "OK",
