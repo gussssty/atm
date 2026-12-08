@@ -1,11 +1,11 @@
 {
-  "actualizado": "Lunes 07/12/2026 20:00hs",
+  "actualizado": "Lunes 07/12/2026 21:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 47,
-    "Advertencia": 91,
-    "Sin insumos": 41,
-    "No dispensa": 12,
+    "Advertencia": 89,
+    "Sin insumos": 42,
+    "No dispensa": 13,
     "Falla depósito": 5,
     "Fuera de servicio": 10
   },
@@ -274,6 +274,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "2527": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Dispensador - Fuera de Servicio",
+      "falla_corta": "Fuera de Servicio",
+      "falla_cat": "Dispensador",
+      "fecha": "07/12/2026 20:25",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
     "21228": {
       "estado": "DEPOSITO",
       "label": "Falla depósito",
@@ -513,6 +525,18 @@
       "fecha": "06/12/2026 04:52",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
+    },
+    "9628": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 1 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 1",
+      "fecha": "07/12/2026 20:06",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "9624": {
       "estado": "INSUMOS",
@@ -1330,18 +1354,6 @@
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
     },
-    "9628": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "06/12/2026 11:33",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
-    },
     "9619": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -1831,18 +1843,6 @@
       "falla_corta": "Advertencia",
       "falla_cat": "Lectora",
       "fecha": "04/12/2026 14:33",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
-    "2527": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "04/12/2026 23:07",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
