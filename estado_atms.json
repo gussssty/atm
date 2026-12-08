@@ -1,11 +1,11 @@
 {
-  "actualizado": "Martes 08/12/2026 18:00hs",
+  "actualizado": "Martes 08/12/2026 19:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 40,
-    "Advertencia": 80,
+    "Advertencia": 79,
     "Sin insumos": 50,
-    "No dispensa": 21,
+    "No dispensa": 22,
     "Falla depósito": 5,
     "Fuera de servicio": 10
   },
@@ -334,6 +334,18 @@
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
+    "5310": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Cartuchos - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Cartuchos",
+      "fecha": "08/12/2026 18:20",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
+    },
     "5300": {
       "estado": "NO PAGA",
       "label": "No dispensa",
@@ -658,6 +670,18 @@
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
+    "9632": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 1 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 1",
+      "fecha": "08/12/2026 18:49",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
     "9628": {
       "estado": "INSUMOS",
       "label": "Sin insumos",
@@ -885,18 +909,6 @@
       "fecha": "07/12/2026 13:10",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
-    },
-    "5310": {
-      "estado": "INSUMOS",
-      "label": "Sin insumos",
-      "color": "#43A047",
-      "icono": "📦",
-      "falla": "Hopper 1 - Vacio",
-      "falla_corta": "Vacio",
-      "falla_cat": "Hopper 1",
-      "fecha": "05/12/2026 12:10",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
     },
     "5309": {
       "estado": "INSUMOS",
@@ -1497,18 +1509,6 @@
       "fecha": "29/11/2026 21:31",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
-    },
-    "9632": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "04/12/2026 17:05",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
     },
     "9616": {
       "estado": "ADVERTENCIA",
