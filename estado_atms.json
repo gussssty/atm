@@ -1,10 +1,10 @@
 {
-  "actualizado": "Martes 08/12/2026 09:00hs",
+  "actualizado": "Martes 08/12/2026 10:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 42,
-    "Advertencia": 87,
-    "Sin insumos": 45,
+    "Operativo": 41,
+    "Advertencia": 86,
+    "Sin insumos": 47,
     "No dispensa": 16,
     "Falla depósito": 5,
     "Fuera de servicio": 11
@@ -406,6 +406,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "9697": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 1 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 1",
+      "fecha": "08/12/2026 09:52",
+      "conectiv": "TCP/IP",
+      "carga": "CARGA ABORTADA !!"
+    },
     "9680": {
       "estado": "INSUMOS",
       "label": "Sin insumos",
@@ -693,6 +705,18 @@
       "fecha": "06/12/2026 16:23",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
+    },
+    "6366": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 2 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 2",
+      "fecha": "08/12/2026 09:37",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "6363": {
       "estado": "INSUMOS",
@@ -1113,18 +1137,6 @@
       "fecha": "07/12/2026 09:02",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
-    },
-    "9697": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "05/12/2026 12:14",
-      "conectiv": "TCP/IP",
-      "carga": "CARGA ABORTADA !!"
     },
     "9696": {
       "estado": "ADVERTENCIA",
@@ -1594,18 +1606,6 @@
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
     },
-    "6366": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "06/12/2026 17:01",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
-    },
     "6359": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -1773,6 +1773,18 @@
       "fecha": "04/12/2026 19:48",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
+    },
+    "5308": {
+      "estado": "ADVERTENCIA",
+      "label": "Advertencia",
+      "color": "#43A047",
+      "icono": "⚠",
+      "falla": "Lectora - Advertencia",
+      "falla_corta": "Advertencia",
+      "falla_cat": "Lectora",
+      "fecha": "08/12/2026 09:44",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "2549": {
       "estado": "ADVERTENCIA",
@@ -2373,18 +2385,6 @@
       "fecha": "06/12/2026 12:43",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
-    },
-    "5308": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "06/12/2026 21:58",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
     },
     "5302": {
       "estado": "OK",
