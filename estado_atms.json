@@ -1,9 +1,9 @@
 {
-  "actualizado": "Martes 08/12/2026 05:00hs",
+  "actualizado": "Martes 08/12/2026 06:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 42,
-    "Advertencia": 88,
+    "Operativo": 43,
+    "Advertencia": 87,
     "Sin insumos": 45,
     "No dispensa": 16,
     "Falla depósito": 5,
@@ -282,7 +282,7 @@
       "falla": "Dispensador - Fuera de Servicio",
       "falla_corta": "Fuera de Servicio",
       "falla_cat": "Dispensador",
-      "fecha": "06/12/2026 11:57",
+      "fecha": "08/12/2026 05:52",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
@@ -558,7 +558,7 @@
       "falla": "Hopper 2 - Vacio",
       "falla_corta": "Vacio",
       "falla_cat": "Hopper 2",
-      "fecha": "03/12/2026 13:03",
+      "fecha": "08/12/2026 05:07",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
@@ -958,18 +958,6 @@
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
     },
-    "21223": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "05/12/2026 10:00",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
     "21221": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -1050,7 +1038,7 @@
       "falla": "Lectora - Advertencia",
       "falla_corta": "Advertencia",
       "falla_cat": "Lectora",
-      "fecha": "04/12/2026 13:13",
+      "fecha": "08/12/2026 05:28",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -1989,6 +1977,18 @@
       "fecha": "04/12/2026 11:25",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
+    },
+    "21223": {
+      "estado": "OK",
+      "label": "Operativo",
+      "color": "#43A047",
+      "icono": "✓",
+      "falla": "nan",
+      "falla_corta": "nan",
+      "falla_cat": "",
+      "fecha": "08/12/2026 05:30",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "21218": {
       "estado": "OK",
