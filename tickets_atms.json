@@ -1,15 +1,41 @@
 {
-  "actualizado": "Martes 08/12/2026 23:16hs",
-  "total_tickets": 4,
-  "atms_con_tickets": 4,
+  "actualizado": "Miércoles 09/12/2026 12:54hs",
+  "total_tickets": 6,
+  "atms_con_tickets": 6,
   "tickets": {
+    "5314": [
+      {
+        "key": "SIT-58688",
+        "atm_id": 5314,
+        "resumen": "ATM 5314 - Wincor - Alcorta - Sistema operativo. No pasa a supervisor con SOP.",
+        "desc": "Wincor - Alcorta - Sistema operativo. No pasa a supervisor con SOP.",
+        "estado": "En progreso",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Media",
+        "creado": "09/12/2026 11:38",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58688"
+      }
+    ],
+    "2539": [
+      {
+        "key": "SIT-58683",
+        "atm_id": 2539,
+        "resumen": "ATM 2539 - DN - Las Ovejas - Lectora motorizada. Reiteradas fallas de shutter error. ",
+        "desc": "DN - Las Ovejas - Lectora motorizada. Reiteradas fallas de shutter error.",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Media",
+        "creado": "09/12/2026 11:30",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58683"
+      }
+    ],
     "9628": [
       {
         "key": "SIT-58522",
         "atm_id": 9628,
         "resumen": "ATM 9628 - NCR - El Cholar - Dispensador de dinero. Envía muchos billetes a la purga.",
         "desc": "NCR - El Cholar - Dispensador de dinero. Envía muchos billetes a la purga.",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "04/12/2026 08:10",
