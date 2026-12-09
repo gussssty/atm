@@ -1,18 +1,18 @@
 {
-  "actualizado": "2026-12-09T02:00:41-03:00",
-  "actualizado_human": "Miércoles 09/12/2026 02:00hs",
+  "actualizado": "2026-12-09T03:00:40-03:00",
+  "actualizado_human": "Miércoles 09/12/2026 03:00hs",
   "online": [
     {
       "0": "$(function(){PrimeFaces.cw(\"Poll\",\"widget_form_j_idt53\",{id:\"form:j_idt53\",frequency:600,autoStart:true,fn:function(){PrimeFaces.ab({s:\"form:j_idt53\",f:\"form\",u:\"form:tabView\"});}});});",
       "1": NaN
     },
     {
-      "0": "OnlineAcumulado Ultima Actualización: 09/12/2026 02:00:10 $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico1\",{id:\"form:tabView:grafico1\",type:\"bar\",data:[[[45,1],[32,2],[121,3]]],title:\"DISTRIBUCION SEGUN EL ESTADO DEL SERVICIO\",seriesColors:[\"#EAE74B\",\"#DA3038\",\"#5EB948\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"Servicio Degradado\",\"Fuera de Servicio\",\"En Servicio\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico2\",{id:\"form:tabView:grafico2\",type:\"bar\",data:[[[2,1],[3,2],[3,3],[3,4],[3,5],[5,6],[5,7],[6,8],[7,9],[15,10],[18,11],[22,12],[32,13]]],title:\"CANTIDAD DE FALLAS POR INDICADOR\",seriesColors:[\"#EA984B\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"HW CASS\",\"TARJ. CAPTURA\",\"COMUNIC\",\"TARJ. LECTORA\",\"OPEN ST\",\"IMP\\-REC\\-HW\",\"DEPOSITO\",\"UPTIME\",\"DISPENS \\- HW\",\"OTROS HW\",\"DINERO\",\"DISPENS \\- SP\",\"UPTIME CONSOL.\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Poll\",\"pollRefresh\",{id:\"form:tabView:j_idt55\",frequency:600,autoStart:false,fn:function(){PrimeFaces.ab({s:\"form:tabView:j_idt55\",f:\"form\",u:\"form:tabView:grafico1 form:tabView:grafico2 form:tabView:actualizacion\"});}});});* Valores expresados en Cantidades.NO HAY REGISTROS PARA EL FILTRO SOLICITADO. Uptime Consolidado Hasta: Uptime Diario Acumulado  % * Valores expresados en Porcentajes.$(function(){PrimeFaces.cw(\"TabView\",\"widget_form_tabView\",{id:\"form:tabView\",effectDuration:\"normal\",scrollable:false,behaviors:{tabChange:function(ext,event) {PrimeFaces.ab({s:\"form:tabView\",e:\"tabChange\",f:\"form\",p:\"form:tabView\",u:\"form\"},ext);}}});});",
+      "0": "OnlineAcumulado Ultima Actualización: 09/12/2026 03:00:11 $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico1\",{id:\"form:tabView:grafico1\",type:\"bar\",data:[[[45,1],[32,2],[121,3]]],title:\"DISTRIBUCION SEGUN EL ESTADO DEL SERVICIO\",seriesColors:[\"#EAE74B\",\"#DA3038\",\"#5EB948\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"Servicio Degradado\",\"Fuera de Servicio\",\"En Servicio\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico2\",{id:\"form:tabView:grafico2\",type:\"bar\",data:[[[2,1],[3,2],[3,3],[3,4],[3,5],[5,6],[5,7],[6,8],[7,9],[15,10],[18,11],[22,12],[32,13]]],title:\"CANTIDAD DE FALLAS POR INDICADOR\",seriesColors:[\"#EA984B\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"HW CASS\",\"TARJ. CAPTURA\",\"COMUNIC\",\"TARJ. LECTORA\",\"OPEN ST\",\"IMP\\-REC\\-HW\",\"DEPOSITO\",\"UPTIME\",\"DISPENS \\- HW\",\"OTROS HW\",\"DINERO\",\"DISPENS \\- SP\",\"UPTIME CONSOL.\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Poll\",\"pollRefresh\",{id:\"form:tabView:j_idt55\",frequency:600,autoStart:false,fn:function(){PrimeFaces.ab({s:\"form:tabView:j_idt55\",f:\"form\",u:\"form:tabView:grafico1 form:tabView:grafico2 form:tabView:actualizacion\"});}});});* Valores expresados en Cantidades.NO HAY REGISTROS PARA EL FILTRO SOLICITADO. Uptime Consolidado Hasta: Uptime Diario Acumulado  % * Valores expresados en Porcentajes.$(function(){PrimeFaces.cw(\"TabView\",\"widget_form_tabView\",{id:\"form:tabView\",effectDuration:\"normal\",scrollable:false,behaviors:{tabChange:function(ext,event) {PrimeFaces.ab({s:\"form:tabView\",e:\"tabChange\",f:\"form\",p:\"form:tabView\",u:\"form\"},ext);}}});});",
       "1": NaN
     },
     {
       "0": "Ultima Actualización:",
-      "1": "09/12/2026 02:00:10"
+      "1": "09/12/2026 03:00:11"
     },
     {
       "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico1\",{id:\"form:tabView:grafico1\",type:\"bar\",data:[[[45,1],[32,2],[121,3]]],title:\"DISTRIBUCION SEGUN EL ESTADO DEL SERVICIO\",seriesColors:[\"#EAE74B\",\"#DA3038\",\"#5EB948\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"Servicio Degradado\",\"Fuera de Servicio\",\"En Servicio\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});});",
@@ -65,7 +65,7 @@
       "3": NaN
     },
     {
-      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_grafico1\",{id:\"form:grafico1\",type:\"line\",data:[[[\"01\",84.01]]],extender:funcionEstiloGrafico,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:1,max:24,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1\"},yaxis: {label:\"\",min:0,max:120,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"20\"}},datatip:true,series:[{label:\"null\",renderer: $.jqplot.LineRenderer,showLine:true,markerOptions:{show:true, style:'filledCircle'}}],zoom:true,animate:true,showPointLabels:true,datatip:true});});",
+      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_grafico1\",{id:\"form:grafico1\",type:\"line\",data:[[[\"01\",84.01],[\"02\",83.84]]],extender:funcionEstiloGrafico,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:1,max:24,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1\"},yaxis: {label:\"\",min:0,max:120,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"20\"}},datatip:true,series:[{label:\"null\",renderer: $.jqplot.LineRenderer,showLine:true,markerOptions:{show:true, style:'filledCircle'}}],zoom:true,animate:true,showPointLabels:true,datatip:true});});",
       "1": NaN,
       "2": NaN,
       "3": NaN
@@ -105,6 +105,11 @@
     {
       "hora": 1,
       "uptim": 84.01,
+      "dia": "2026-12-08"
+    },
+    {
+      "hora": 2,
+      "uptim": 83.84,
       "dia": "2026-12-08"
     }
   ],
