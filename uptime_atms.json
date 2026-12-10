@@ -1,25 +1,25 @@
 {
-  "actualizado": "2026-12-10T10:00:37-03:00",
-  "actualizado_human": "Jueves 10/12/2026 10:00hs",
+  "actualizado": "2026-12-10T11:00:43-03:00",
+  "actualizado_human": "Jueves 10/12/2026 11:00hs",
   "online": [
     {
       "0": "$(function(){PrimeFaces.cw(\"Poll\",\"widget_form_j_idt53\",{id:\"form:j_idt53\",frequency:600,autoStart:true,fn:function(){PrimeFaces.ab({s:\"form:j_idt53\",f:\"form\",u:\"form:tabView\"});}});});",
       "1": NaN
     },
     {
-      "0": "OnlineAcumulado Ultima Actualización: 10/12/2026 10:00:11 $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico1\",{id:\"form:tabView:grafico1\",type:\"bar\",data:[[[48,1],[13,2],[137,3]]],title:\"DISTRIBUCION SEGUN EL ESTADO DEL SERVICIO\",seriesColors:[\"#EAE74B\",\"#DA3038\",\"#5EB948\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"Servicio Degradado\",\"Fuera de Servicio\",\"En Servicio\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico2\",{id:\"form:tabView:grafico2\",type:\"bar\",data:[[[1,1],[1,2],[2,3],[2,4],[3,5],[3,6],[3,7],[3,8],[5,9],[5,10],[5,11],[6,12],[10,13],[13,14]]],title:\"CANTIDAD DE FALLAS POR INDICADOR\",seriesColors:[\"#EA984B\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"SUPERV\",\"HW CASS\",\"COMUNIC\",\"TARJ. LECTORA\",\"TARJ. CAPTURA\",\"IMP\\-REC\\-HW\",\"DISPENS \\- HW\",\"OPEN ST\",\"DINERO\",\"DEPOSITO\",\"UPTIME\",\"DISPENS \\- SP\",\"OTROS HW\",\"UPTIME CONSOL.\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Poll\",\"pollRefresh\",{id:\"form:tabView:j_idt55\",frequency:600,autoStart:false,fn:function(){PrimeFaces.ab({s:\"form:tabView:j_idt55\",f:\"form\",u:\"form:tabView:grafico1 form:tabView:grafico2 form:tabView:actualizacion\"});}});});* Valores expresados en Cantidades.NO HAY REGISTROS PARA EL FILTRO SOLICITADO. Uptime Consolidado Hasta: Uptime Diario Acumulado  % * Valores expresados en Porcentajes.$(function(){PrimeFaces.cw(\"TabView\",\"widget_form_tabView\",{id:\"form:tabView\",effectDuration:\"normal\",scrollable:false,behaviors:{tabChange:function(ext,event) {PrimeFaces.ab({s:\"form:tabView\",e:\"tabChange\",f:\"form\",p:\"form:tabView\",u:\"form\"},ext);}}});});",
+      "0": "OnlineAcumulado Ultima Actualización: 10/12/2026 11:00:10 $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico1\",{id:\"form:tabView:grafico1\",type:\"bar\",data:[[[45,1],[26,2],[127,3]]],title:\"DISTRIBUCION SEGUN EL ESTADO DEL SERVICIO\",seriesColors:[\"#EAE74B\",\"#DA3038\",\"#5EB948\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"Servicio Degradado\",\"Fuera de Servicio\",\"En Servicio\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico2\",{id:\"form:tabView:grafico2\",type:\"bar\",data:[[[2,1],[2,2],[2,3],[2,4],[3,5],[3,6],[4,7],[4,8],[5,9],[6,10],[10,11],[17,12],[20,13],[26,14]]],title:\"CANTIDAD DE FALLAS POR INDICADOR\",seriesColors:[\"#EA984B\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"SUPERV\",\"HW CASS\",\"COMUNIC\",\"TARJ. LECTORA\",\"IMP\\-REC\\-HW\",\"DISPENS \\- HW\",\"TARJ. CAPTURA\",\"OPEN ST\",\"DEPOSITO\",\"UPTIME\",\"OTROS HW\",\"DINERO\",\"DISPENS \\- SP\",\"UPTIME CONSOL.\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});}); $(function(){PrimeFaces.cw(\"Poll\",\"pollRefresh\",{id:\"form:tabView:j_idt55\",frequency:600,autoStart:false,fn:function(){PrimeFaces.ab({s:\"form:tabView:j_idt55\",f:\"form\",u:\"form:tabView:grafico1 form:tabView:grafico2 form:tabView:actualizacion\"});}});});* Valores expresados en Cantidades.NO HAY REGISTROS PARA EL FILTRO SOLICITADO. Uptime Consolidado Hasta: Uptime Diario Acumulado  % * Valores expresados en Porcentajes.$(function(){PrimeFaces.cw(\"TabView\",\"widget_form_tabView\",{id:\"form:tabView\",effectDuration:\"normal\",scrollable:false,behaviors:{tabChange:function(ext,event) {PrimeFaces.ab({s:\"form:tabView\",e:\"tabChange\",f:\"form\",p:\"form:tabView\",u:\"form\"},ext);}}});});",
       "1": NaN
     },
     {
       "0": "Ultima Actualización:",
-      "1": "10/12/2026 10:00:11"
+      "1": "10/12/2026 11:00:10"
     },
     {
-      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico1\",{id:\"form:tabView:grafico1\",type:\"bar\",data:[[[48,1],[13,2],[137,3]]],title:\"DISTRIBUCION SEGUN EL ESTADO DEL SERVICIO\",seriesColors:[\"#EAE74B\",\"#DA3038\",\"#5EB948\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"Servicio Degradado\",\"Fuera de Servicio\",\"En Servicio\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});});",
+      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico1\",{id:\"form:tabView:grafico1\",type:\"bar\",data:[[[45,1],[26,2],[127,3]]],title:\"DISTRIBUCION SEGUN EL ESTADO DEL SERVICIO\",seriesColors:[\"#EAE74B\",\"#DA3038\",\"#5EB948\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"Servicio Degradado\",\"Fuera de Servicio\",\"En Servicio\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});});",
       "1": NaN
     },
     {
-      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico2\",{id:\"form:tabView:grafico2\",type:\"bar\",data:[[[1,1],[1,2],[2,3],[2,4],[3,5],[3,6],[3,7],[3,8],[5,9],[5,10],[5,11],[6,12],[10,13],[13,14]]],title:\"CANTIDAD DE FALLAS POR INDICADOR\",seriesColors:[\"#EA984B\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"SUPERV\",\"HW CASS\",\"COMUNIC\",\"TARJ. LECTORA\",\"TARJ. CAPTURA\",\"IMP\\-REC\\-HW\",\"DISPENS \\- HW\",\"OPEN ST\",\"DINERO\",\"DEPOSITO\",\"UPTIME\",\"DISPENS \\- SP\",\"OTROS HW\",\"UPTIME CONSOL.\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});});",
+      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_tabView_grafico2\",{id:\"form:tabView:grafico2\",type:\"bar\",data:[[[2,1],[2,2],[2,3],[2,4],[3,5],[3,6],[4,7],[4,8],[5,9],[6,10],[10,11],[17,12],[20,13],[26,14]]],title:\"CANTIDAD DE FALLAS POR INDICADOR\",seriesColors:[\"#EA984B\"],extender:graficoExtender2,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:0,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1000\"},yaxis: {label:\"\",renderer:$.jqplot.CategoryAxisRenderer,tickOptions:{angle:0}}},datatip:true,series:[{label:\"null\"}],ticks:[\"SUPERV\",\"HW CASS\",\"COMUNIC\",\"TARJ. LECTORA\",\"IMP\\-REC\\-HW\",\"DISPENS \\- HW\",\"TARJ. CAPTURA\",\"OPEN ST\",\"DEPOSITO\",\"UPTIME\",\"OTROS HW\",\"DINERO\",\"DISPENS \\- SP\",\"UPTIME CONSOL.\"],orientation:\"horizontal\",showPointLabels:true,datatip:true});});",
       "1": NaN
     },
     {
@@ -41,6 +41,12 @@
   ],
   "consolidado": [
     {
+      "0": NaN,
+      "1": NaN,
+      "2": NaN,
+      "3": NaN
+    },
+    {
       "0": "PARCIALES POR HORA",
       "1": NaN,
       "2": NaN,
@@ -59,7 +65,7 @@
       "3": NaN
     },
     {
-      "0": "NO EXISTEN REGISTROS PARA EL FILTRO SELECCIONADO",
+      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_grafico1\",{id:\"form:grafico1\",type:\"line\",data:[[[\"01\",84.76],[\"02\",84.85],[\"03\",84.85],[\"04\",84.85],[\"05\",84.85],[\"06\",84.85],[\"07\",83.38],[\"08\",81.03]]],extender:funcionEstiloGrafico,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",min:1,max:24,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"1\"},yaxis: {label:\"\",min:0,max:120,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"20\"}},datatip:true,series:[{label:\"null\",renderer: $.jqplot.LineRenderer,showLine:true,markerOptions:{show:true, style:'filledCircle'}}],zoom:true,animate:true,showPointLabels:true,datatip:true});});",
       "1": NaN,
       "2": NaN,
       "3": NaN
@@ -89,7 +95,7 @@
       "3": "$(function(){PrimeFaces.cw(\"Calendar\",\"widget_form_fechaHastaEv\",{id:\"form:fechaHastaEv\",popup:true,locale:\"es\",dateFormat:\"dd\\/mm\\/yy\",defaultDate:\"10\\/12\\/2026\",showButtonPanel:true,behaviors:{dateSelect:function(ext,event) {PrimeFaces.ab({s:\"form:fechaHastaEv\",e:\"dateSelect\",f:\"form\",p:\"form:fechaHastaEv\",u:\"form:panelGrid3 form:messageGeneral\"},ext);}}});});"
     },
     {
-      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_grafico2\",{id:\"form:grafico2\",type:\"line\",data:[[[\"2026\\-11\\-10\",87.84],[\"2026\\-11\\-11\",91.45],[\"2026\\-11\\-12\",92.79],[\"2026\\-11\\-13\",62.6],[\"2026\\-11\\-14\",94.19],[\"2026\\-11\\-15\",91.06],[\"2026\\-11\\-16\",89.64],[\"2026\\-11\\-17\",89.37],[\"2026\\-11\\-18\",90.19],[\"2026\\-11\\-19\",92.12],[\"2026\\-11\\-20\",96.74],[\"2026\\-11\\-21\",97.29],[\"2026\\-11\\-22\",96.34],[\"2026\\-11\\-23\",95.65],[\"2026\\-11\\-24\",94.45],[\"2026\\-11\\-25\",95.62],[\"2026\\-11\\-26\",95.99],[\"2026\\-11\\-27\",93.93],[\"2026\\-11\\-28\",91.01],[\"2026\\-11\\-29\",85.45],[\"2026\\-11\\-30\",86.25],[\"2026\\-12\\-01\",93.19],[\"2026\\-12\\-02\",95.06],[\"2026\\-12\\-03\",93.92],[\"2026\\-12\\-04\",93.03],[\"2026\\-12\\-05\",92.73],[\"2026\\-12\\-06\",90.83],[\"2026\\-12\\-07\",89.89],[\"2026\\-12\\-08\",87.83]]],extender:funcionEstiloGrafico,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",renderer:$.jqplot.DateAxisRenderer,tickOptions:{angle:-45,formatString:\"%d/%m/%Y\"},tickInterval:\"86400\"},yaxis: {label:\"\",min:0,max:120,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"20\"}},datatip:true,series:[{label:\"null\",renderer: $.jqplot.LineRenderer,showLine:true,markerOptions:{show:true, style:'filledCircle'}}],stackSeries:true,zoom:true,animate:true,showPointLabels:true,datatip:true});});",
+      "0": "$(function(){PrimeFaces.cw(\"Chart\",\"widget_form_grafico2\",{id:\"form:grafico2\",type:\"line\",data:[[[\"2026\\-11\\-10\",87.84],[\"2026\\-11\\-11\",91.45],[\"2026\\-11\\-12\",92.79],[\"2026\\-11\\-13\",62.6],[\"2026\\-11\\-14\",94.19],[\"2026\\-11\\-15\",91.06],[\"2026\\-11\\-16\",89.64],[\"2026\\-11\\-17\",89.37],[\"2026\\-11\\-18\",90.19],[\"2026\\-11\\-19\",92.12],[\"2026\\-11\\-20\",96.74],[\"2026\\-11\\-21\",97.29],[\"2026\\-11\\-22\",96.34],[\"2026\\-11\\-23\",95.65],[\"2026\\-11\\-24\",94.45],[\"2026\\-11\\-25\",95.62],[\"2026\\-11\\-26\",95.99],[\"2026\\-11\\-27\",93.93],[\"2026\\-11\\-28\",91.01],[\"2026\\-11\\-29\",85.45],[\"2026\\-11\\-30\",86.25],[\"2026\\-12\\-01\",93.19],[\"2026\\-12\\-02\",95.06],[\"2026\\-12\\-03\",93.92],[\"2026\\-12\\-04\",93.03],[\"2026\\-12\\-05\",92.73],[\"2026\\-12\\-06\",90.83],[\"2026\\-12\\-07\",89.89],[\"2026\\-12\\-08\",87.83],[\"2026\\-12\\-09\",87.8]]],extender:funcionEstiloGrafico,dataRenderMode:\"value\",axes:{xaxis: {label:\"\",renderer:$.jqplot.DateAxisRenderer,tickOptions:{angle:-45,formatString:\"%d/%m/%Y\"},tickInterval:\"86400\"},yaxis: {label:\"\",min:0,max:120,renderer:$.jqplot.LinearAxisRenderer,tickOptions:{angle:0},tickInterval:\"20\"}},datatip:true,series:[{label:\"null\",renderer: $.jqplot.LineRenderer,showLine:true,markerOptions:{show:true, style:'filledCircle'}}],stackSeries:true,zoom:true,animate:true,showPointLabels:true,datatip:true});});",
       "1": NaN,
       "2": NaN,
       "3": NaN
@@ -97,159 +103,44 @@
   ],
   "parciales_hora": [
     {
-      "hora": null,
-      "uptim": 87.84,
-      "dia": "2026-11-10 00:00:00.0"
+      "hora": 1,
+      "uptim": 84.76,
+      "dia": "2026-12-09"
     },
     {
-      "hora": null,
-      "uptim": 91.45,
-      "dia": "2026-11-11 00:00:00.0"
+      "hora": 2,
+      "uptim": 84.85,
+      "dia": "2026-12-09"
     },
     {
-      "hora": null,
-      "uptim": 92.79,
-      "dia": "2026-11-12 00:00:00.0"
+      "hora": 3,
+      "uptim": 84.85,
+      "dia": "2026-12-09"
     },
     {
-      "hora": null,
-      "uptim": 62.6,
-      "dia": "2026-11-13 00:00:00.0"
+      "hora": 4,
+      "uptim": 84.85,
+      "dia": "2026-12-09"
     },
     {
-      "hora": null,
-      "uptim": 94.19,
-      "dia": "2026-11-14 00:00:00.0"
+      "hora": 5,
+      "uptim": 84.85,
+      "dia": "2026-12-09"
     },
     {
-      "hora": null,
-      "uptim": 91.06,
-      "dia": "2026-11-15 00:00:00.0"
+      "hora": 6,
+      "uptim": 84.85,
+      "dia": "2026-12-09"
     },
     {
-      "hora": null,
-      "uptim": 89.64,
-      "dia": "2026-11-16 00:00:00.0"
+      "hora": 7,
+      "uptim": 83.38,
+      "dia": "2026-12-09"
     },
     {
-      "hora": null,
-      "uptim": 89.37,
-      "dia": "2026-11-17 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 90.19,
-      "dia": "2026-11-18 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 92.12,
-      "dia": "2026-11-19 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 96.74,
-      "dia": "2026-11-20 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 97.29,
-      "dia": "2026-11-21 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 96.34,
-      "dia": "2026-11-22 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 95.65,
-      "dia": "2026-11-23 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 94.45,
-      "dia": "2026-11-24 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 95.62,
-      "dia": "2026-11-25 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 95.99,
-      "dia": "2026-11-26 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 93.93,
-      "dia": "2026-11-27 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 91.01,
-      "dia": "2026-11-28 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 85.45,
-      "dia": "2026-11-29 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 86.25,
-      "dia": "2026-11-30 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 93.19,
-      "dia": "2026-12-01 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 95.06,
-      "dia": "2026-12-02 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 93.92,
-      "dia": "2026-12-03 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 93.03,
-      "dia": "2026-12-04 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 92.73,
-      "dia": "2026-12-05 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 90.83,
-      "dia": "2026-12-06 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 89.89,
-      "dia": "2026-12-07 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": 87.83,
-      "dia": "2026-12-08 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": null,
-      "dia": "2026-12-09 00:00:00.0"
-    },
-    {
-      "hora": null,
-      "uptim": null,
-      "dia": "2026-12-10 00:00:00.0"
+      "hora": 8,
+      "uptim": 81.03,
+      "dia": "2026-12-09"
     }
   ],
   "fecha_parciales": "2026-12-09"
