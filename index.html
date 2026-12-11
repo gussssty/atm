@@ -193,6 +193,7 @@ select{padding:7px 10px;border:1.5px solid #d1d5db;border-radius:8px;
   overflow:hidden;text-overflow:ellipsis}
 .li-sub{font-size:12px;color:var(--gris);margin-top:2px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-falla{font-size:11px;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .li-contacto{font-size:11px;color:var(--azul);margin-top:3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .li-arrow{color:#d1d5db;font-size:16px;flex-shrink:0}
@@ -441,6 +442,17 @@ function estadoBadge(atm_id){
   </div>`;
 }
 
+// Leyenda con la falla principal informada por SIGMA (lista izquierda)
+function fallaLiHTML(atm_id){
+  const e = SIGMA[atm_id];
+  if(!e || e.estado==='OK') return '';
+  const f = (e.falla||'').trim();
+  if(!f || f.toLowerCase()==='nan') return '';
+  const col = e.color || colorEstado(e.estado);
+  const esc = f.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  return `<div class="li-falla" style="color:${col}" title="${esc}">⚠ ${esc}</div>`;
+}
+
 function estadoLiDot(atm_id){
   const e = SIGMA[atm_id];
   if(!e || e.estado==='OK') return '';
@@ -631,6 +643,7 @@ function renderLista(lista){
       <div class="li-body">
         <div class="li-title">${a.id} — ${a.nombre}</div>
         <div class="li-sub">📍 ${a.ciudad||'—'} &nbsp;·&nbsp; ${badge(a.marca, a.modelo)}</div>
+        ${fallaLiHTML(a.id)}
         ${c0?`<div class="li-contacto">👤 ${c0.nombre} · ${c0.rol}</div>`:''}
       </div>
       ${estadoLiDot(a.id)}${ticketLiDot(a.id)}<div class="li-arrow">›</div>
