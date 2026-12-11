@@ -1,11 +1,11 @@
 {
-  "actualizado": "Viernes 11/12/2026 01:00hs",
+  "actualizado": "Viernes 11/12/2026 02:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 43,
     "Advertencia": 74,
-    "Sin insumos": 36,
-    "No dispensa": 40,
+    "Sin insumos": 35,
+    "No dispensa": 41,
     "Falla depósito": 6,
     "Fuera de servicio": 7
   },
@@ -297,6 +297,18 @@
       "fecha": "10/12/2026 12:22",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
+    },
+    "6390": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Cartuchos - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Cartuchos",
+      "fecha": "11/12/2026 01:20",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
     },
     "6389": {
       "estado": "NO PAGA",
@@ -838,18 +850,6 @@
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
-    "6390": {
-      "estado": "INSUMOS",
-      "label": "Sin insumos",
-      "color": "#43A047",
-      "icono": "📦",
-      "falla": "Hopper 1 - Vacio",
-      "falla_corta": "Vacio",
-      "falla_cat": "Hopper 1",
-      "fecha": "10/12/2026 21:39",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
     "6379": {
       "estado": "INSUMOS",
       "label": "Sin insumos",
@@ -990,7 +990,7 @@
       "falla": "Lectora - Recipiente ausente",
       "falla_corta": "Recipiente ausente",
       "falla_cat": "Lectora",
-      "fecha": "10/12/2026 10:59",
+      "fecha": "11/12/2026 01:29",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
