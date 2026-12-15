@@ -1,8 +1,21 @@
 {
-  "actualizado": "Lunes 14/12/2026 13:48hs",
-  "total_tickets": 3,
-  "atms_con_tickets": 3,
+  "actualizado": "Martes 15/12/2026 10:09hs",
+  "total_tickets": 4,
+  "atms_con_tickets": 4,
   "tickets": {
+    "9607": [
+      {
+        "key": "SIT-59010",
+        "atm_id": 9607,
+        "resumen": "ATM 9607 - Wincor - Área Centro - Lectora motorizada. User Error",
+        "desc": "Wincor - Área Centro - Lectora motorizada. User Error",
+        "estado": "En progreso",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Media",
+        "creado": "15/12/2026 07:57",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59010"
+      }
+    ],
     "6369": [
       {
         "key": "SIT-58938",
@@ -35,7 +48,7 @@
         "atm_id": 6367,
         "resumen": "ATM 6367 - NCR - Bajada del Agrio - Módulo 4. Falla cuando se coloca una gaveta",
         "desc": "NCR - Bajada del Agrio - Módulo 4. Falla cuando se coloca una gaveta",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "03/12/2026 08:31",
