@@ -1,10 +1,10 @@
 {
-  "actualizado": "Martes 15/12/2026 01:00hs",
+  "actualizado": "Martes 15/12/2026 02:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 76,
+    "Operativo": 74,
     "Advertencia": 80,
-    "Sin insumos": 29,
+    "Sin insumos": 31,
     "No dispensa": 8,
     "Falla depósito": 6,
     "Fuera de servicio": 7
@@ -274,6 +274,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "21225": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 1 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 1",
+      "fecha": "15/12/2026 01:18",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
     "21201": {
       "estado": "INSUMOS",
       "label": "Sin insumos",
@@ -427,6 +439,18 @@
       "falla_corta": "Vacio",
       "falla_cat": "Hopper 1",
       "fecha": "14/12/2026 07:32",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
+    },
+    "9613": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 2 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 2",
+      "fecha": "15/12/2026 01:14",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
@@ -1582,18 +1606,6 @@
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
     },
-    "21225": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "14/12/2026 12:49",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
     "21221": {
       "estado": "OK",
       "label": "Operativo",
@@ -1941,18 +1953,6 @@
       "fecha": "14/12/2026 11:49",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
-    },
-    "9613": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "14/12/2026 13:57",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
     },
     "9611": {
       "estado": "OK",
