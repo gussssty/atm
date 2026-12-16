@@ -1,19 +1,32 @@
 {
-  "actualizado": "Martes 15/12/2026 10:09hs",
+  "actualizado": "Miércoles 16/12/2026 03:53hs",
   "total_tickets": 4,
   "atms_con_tickets": 4,
   "tickets": {
-    "9607": [
+    "5317": [
       {
-        "key": "SIT-59010",
-        "atm_id": 9607,
-        "resumen": "ATM 9607 - Wincor - Área Centro - Lectora motorizada. User Error",
-        "desc": "Wincor - Área Centro - Lectora motorizada. User Error",
-        "estado": "En progreso",
+        "key": "SIT-59069",
+        "atm_id": 5317,
+        "resumen": "ATM 5317 - DN - Rincon de los Sauces - lectora motorizada - Shutter fault ",
+        "desc": "DN - Rincon de los Sauces - lectora motorizada - Shutter fault",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "15/12/2026 14:08",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59069"
+      }
+    ],
+    "6393": [
+      {
+        "key": "SIT-59057",
+        "atm_id": 6393,
+        "resumen": "ATM 6393 - Diebold - Copahue - Monitor de cliente. No funciona.",
+        "desc": "Diebold - Copahue - Monitor de cliente. No funciona.",
+        "estado": "Pendiente proveedor",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Media",
-        "creado": "15/12/2026 07:57",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59010"
+        "creado": "15/12/2026 12:45",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59057"
       }
     ],
     "6369": [
@@ -40,19 +53,6 @@
         "prioridad": "Alta",
         "creado": "03/12/2026 09:05",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58441"
-      }
-    ],
-    "6367": [
-      {
-        "key": "SIT-58436",
-        "atm_id": 6367,
-        "resumen": "ATM 6367 - NCR - Bajada del Agrio - Módulo 4. Falla cuando se coloca una gaveta",
-        "desc": "NCR - Bajada del Agrio - Módulo 4. Falla cuando se coloca una gaveta",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "03/12/2026 08:31",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58436"
       }
     ]
   }
