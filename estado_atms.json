@@ -1,11 +1,11 @@
 {
-  "actualizado": "Jueves 17/12/2026 04:00hs",
+  "actualizado": "Jueves 17/12/2026 05:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 57,
     "Advertencia": 69,
-    "Sin insumos": 36,
-    "No dispensa": 33,
+    "Sin insumos": 35,
+    "No dispensa": 34,
     "Falla depósito": 6,
     "Fuera de servicio": 5
   },
@@ -153,6 +153,18 @@
       "fecha": "16/12/2026 18:20",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
+    },
+    "9679": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Cartuchos - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Cartuchos",
+      "fecha": "17/12/2026 04:13",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
     },
     "9672": {
       "estado": "NO PAGA",
@@ -450,7 +462,7 @@
       "falla": "Cartuchos - Vacio",
       "falla_corta": "Vacio",
       "falla_cat": "Cartuchos",
-      "fecha": "16/12/2026 17:57",
+      "fecha": "17/12/2026 04:52",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
@@ -594,7 +606,7 @@
       "falla": "Lectora - Recipiente ausente",
       "falla_corta": "Recipiente ausente",
       "falla_cat": "Lectora",
-      "fecha": "15/12/2026 11:53",
+      "fecha": "17/12/2026 04:55",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -621,18 +633,6 @@
       "fecha": "14/12/2026 10:15",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
-    },
-    "9679": {
-      "estado": "INSUMOS",
-      "label": "Sin insumos",
-      "color": "#43A047",
-      "icono": "📦",
-      "falla": "Hopper 1 - Vacio",
-      "falla_corta": "Vacio",
-      "falla_cat": "Hopper 1",
-      "fecha": "16/12/2026 17:52",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
     },
     "9676": {
       "estado": "INSUMOS",
@@ -990,7 +990,7 @@
       "falla": "Lectora - Advertencia",
       "falla_corta": "Advertencia",
       "falla_cat": "Lectora",
-      "fecha": "16/12/2026 09:24",
+      "fecha": "17/12/2026 04:55",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -1926,7 +1926,7 @@
       "falla": "nan",
       "falla_corta": "nan",
       "falla_cat": "",
-      "fecha": "15/12/2026 15:57",
+      "fecha": "17/12/2026 04:46",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
@@ -1998,7 +1998,7 @@
       "falla": "nan",
       "falla_corta": "nan",
       "falla_cat": "",
-      "fecha": "15/12/2026 15:19",
+      "fecha": "17/12/2026 04:37",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
