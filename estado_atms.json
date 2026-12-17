@@ -1,11 +1,11 @@
 {
-  "actualizado": "Jueves 17/12/2026 02:00hs",
+  "actualizado": "Jueves 17/12/2026 03:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 57,
     "Advertencia": 69,
-    "Sin insumos": 37,
-    "No dispensa": 32,
+    "Sin insumos": 36,
+    "No dispensa": 33,
     "Falla depósito": 6,
     "Fuera de servicio": 5
   },
@@ -415,6 +415,18 @@
       "falla_corta": "Fuera de Servicio",
       "falla_cat": "Dispensador",
       "fecha": "16/12/2026 15:04",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
+    "2520": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Cartuchos - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Cartuchos",
+      "fecha": "17/12/2026 02:07",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -945,18 +957,6 @@
       "fecha": "16/12/2026 12:51",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
-    },
-    "2520": {
-      "estado": "INSUMOS",
-      "label": "Sin insumos",
-      "color": "#43A047",
-      "icono": "📦",
-      "falla": "Hopper 1 - Vacio",
-      "falla_corta": "Vacio",
-      "falla_cat": "Hopper 1",
-      "fecha": "16/12/2026 12:00",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
     },
     "2515": {
       "estado": "INSUMOS",
