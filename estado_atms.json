@@ -1,11 +1,11 @@
 {
-  "actualizado": "Sábado 19/12/2026 21:00hs",
+  "actualizado": "Sábado 19/12/2026 22:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 44,
-    "Advertencia": 81,
+    "Operativo": 42,
+    "Advertencia": 82,
     "Sin insumos": 40,
-    "No dispensa": 35,
+    "No dispensa": 36,
     "Falla depósito": 4,
     "Fuera de servicio": 2
   },
@@ -45,6 +45,18 @@
       "fecha": "18/12/2026 23:10",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
+    },
+    "21225": {
+      "estado": "NO PAGA",
+      "label": "No dispensa",
+      "color": "#E53935",
+      "icono": "💸",
+      "falla": "Cartuchos - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Cartuchos",
+      "fecha": "19/12/2026 21:55",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
     },
     "21224": {
       "estado": "NO PAGA",
@@ -1726,6 +1738,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "5317": {
+      "estado": "ADVERTENCIA",
+      "label": "Advertencia",
+      "color": "#43A047",
+      "icono": "⚠",
+      "falla": "Lectora - Advertencia",
+      "falla_corta": "Advertencia",
+      "falla_cat": "Lectora",
+      "fecha": "19/12/2026 21:01",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
+    },
     "5315": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -1965,18 +1989,6 @@
       "fecha": "16/12/2026 14:54",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
-    },
-    "21225": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "18/12/2026 13:46",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
     },
     "21218": {
       "estado": "OK",
@@ -2361,18 +2373,6 @@
       "fecha": "18/12/2026 09:02",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
-    },
-    "5317": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "18/12/2026 13:46",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
     },
     "5311": {
       "estado": "OK",
