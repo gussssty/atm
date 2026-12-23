@@ -1,32 +1,45 @@
 {
-  "actualizado": "Miércoles 23/12/2026 08:08hs",
-  "total_tickets": 11,
-  "atms_con_tickets": 10,
+  "actualizado": "Miércoles 23/12/2026 15:38hs",
+  "total_tickets": 9,
+  "atms_con_tickets": 8,
   "tickets": {
-    "2516": [
+    "6350": [
       {
-        "key": "SIT-59590",
-        "atm_id": 2516,
-        "resumen": "ATM 2516 - NCR - Rivadavia - falla depositario, no toma el cartucho de tinta. ",
-        "desc": "NCR - Rivadavia - falla depositario, no toma el cartucho de tinta.",
-        "estado": "Pendiente proveedor",
+        "key": "SIT-59653",
+        "atm_id": 6350,
+        "resumen": "ATM 6350 - Wincor - Barrios Zapala - Dispensador de dinero. Reiteradas fallas error 1.9",
+        "desc": "Wincor - Barrios Zapala - Dispensador de dinero. Reiteradas fallas error 1.9",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
-        "creado": "22/12/2026 14:31",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59590"
+        "creado": "23/12/2026 12:33",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59653"
       }
     ],
-    "9628": [
+    "9688": [
       {
-        "key": "SIT-59559",
-        "atm_id": 9628,
-        "resumen": "ATM 9628 - NCR - El Cholar  falla dispenser, billetes trabados en la parte de arriba antes de entrar al divert. Genera muchas diferencias contables. ",
-        "desc": "NCR - El Cholar  falla dispenser, billetes trabados en la parte de arriba antes de entrar al divert. Genera muchas diferencias contables.",
+        "key": "SIT-59631",
+        "atm_id": 9688,
+        "resumen": "ATM 9688 - Wincor - Rincon de Emilio - falla dispensador, error 1.7, clamp desincronizado.",
+        "desc": "Wincor - Rincon de Emilio - falla dispensador, error 1.7, clamp desincronizado.",
         "estado": "Pendiente proveedor",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
-        "creado": "22/12/2026 11:33",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59559"
+        "creado": "23/12/2026 09:48",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59631"
+      }
+    ],
+    "9655": [
+      {
+        "key": "SIT-59591",
+        "atm_id": 9655,
+        "resumen": "ATM 9655 - Wincor - Villa Angostura - falla depositario, Error cod. 20.",
+        "desc": "Wincor - Villa Angostura - falla depositario, Error cod. 20.",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Media",
+        "creado": "22/12/2026 14:32",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59591"
       }
     ],
     "2527": [
@@ -35,7 +48,7 @@
         "atm_id": 2527,
         "resumen": "ATM 2527 - Wincor - Rincon Sauces - Dispensador de dinero. Reiteradas fallas. ",
         "desc": "Wincor - Rincon Sauces - Dispensador de dinero. Reiteradas fallas.",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Media",
         "creado": "22/12/2026 09:10",
@@ -72,7 +85,7 @@
         "atm_id": 5300,
         "resumen": "ATM 5300 - Wincor - Rincón de los Sauces - Dispensador de dinero. Reiteradas fallas. ",
         "desc": "Wincor - Rincón de los Sauces - Dispensador de dinero. Reiteradas fallas.",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Media",
         "creado": "22/12/2026 08:42",
@@ -98,50 +111,11 @@
         "atm_id": 2506,
         "resumen": "ATM 2506 - Diebold - Aeropuerto - Dispensador de dinero. Tiene las correas verticales salidas",
         "desc": "Diebold - Aeropuerto - Dispensador de dinero. Tiene las correas verticales salidas",
-        "estado": "Pendiente proveedor",
+        "estado": "En espera del cliente",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "21/12/2026 10:16",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59457"
-      }
-    ],
-    "9634": [
-      {
-        "key": "SIT-59117",
-        "atm_id": 9634,
-        "resumen": "ATM 9634 - Diebold - Octavio Pico  - Sistema operativo y Lectora motorizada. Queda en menú supervisor y rechaza algunas tarjetas.",
-        "desc": "Diebold - Octavio Pico  - Sistema operativo y Lectora motorizada. Queda en menú supervisor y rechaza algunas tarjetas.",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "16/12/2026 08:43",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59117"
-      }
-    ],
-    "6369": [
-      {
-        "key": "SIT-58938",
-        "atm_id": 6369,
-        "resumen": "ATM 6369 - Wincor - Chos Malal - Depósito inteligente. Sobrantes reiterados.",
-        "desc": "Wincor - Chos Malal - Depósito inteligente. Sobrantes reiterados.",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "14/12/2026 08:53",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58938"
-      }
-    ],
-    "9651": [
-      {
-        "key": "SIT-58441",
-        "atm_id": 9651,
-        "resumen": "ATM 9651 - Diebold - Chihuidos - Dispensador de dinero. Reiteradas fallas.",
-        "desc": "Diebold - Chihuidos - Dispensador de dinero. Reiteradas fallas.",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "03/12/2026 09:05",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-58441"
       }
     ]
   }
