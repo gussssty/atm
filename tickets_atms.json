@@ -1,7 +1,7 @@
 {
-  "actualizado": "Jueves 24/12/2026 01:45hs",
-  "total_tickets": 9,
-  "atms_con_tickets": 8,
+  "actualizado": "Jueves 24/12/2026 09:06hs",
+  "total_tickets": 8,
+  "atms_con_tickets": 7,
   "tickets": {
     "6350": [
       {
@@ -22,7 +22,7 @@
         "atm_id": 9688,
         "resumen": "ATM 9688 - Wincor - Rincon de Emilio - falla dispensador, error 1.7, clamp desincronizado.",
         "desc": "Wincor - Rincon de Emilio - falla dispensador, error 1.7, clamp desincronizado.",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "23/12/2026 09:48",
@@ -48,7 +48,7 @@
         "atm_id": 2527,
         "resumen": "ATM 2527 - Wincor - Rincon Sauces - Dispensador de dinero. Reiteradas fallas. ",
         "desc": "Wincor - Rincon Sauces - Dispensador de dinero. Reiteradas fallas.",
-        "estado": "En progreso",
+        "estado": "En espera del cliente",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Media",
         "creado": "22/12/2026 09:10",
@@ -85,7 +85,7 @@
         "atm_id": 5300,
         "resumen": "ATM 5300 - Wincor - Rincón de los Sauces - Dispensador de dinero. Reiteradas fallas. ",
         "desc": "Wincor - Rincón de los Sauces - Dispensador de dinero. Reiteradas fallas.",
-        "estado": "En progreso",
+        "estado": "Pendiente proveedor",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Media",
         "creado": "22/12/2026 08:42",
@@ -98,24 +98,11 @@
         "atm_id": 9624,
         "resumen": "ATM 9624 - Wincor - Picun Leufu - Falla dispenser, error cod. 2.8, error shutter, queda la puerta abierta. ",
         "desc": "Wincor - Picun Leufu - Falla dispenser, error cod. 2.8, error shutter, queda la puerta abierta.",
-        "estado": "Pendiente proveedor",
+        "estado": "En progreso",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "21/12/2026 14:24",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59506"
-      }
-    ],
-    "2506": [
-      {
-        "key": "SIT-59457",
-        "atm_id": 2506,
-        "resumen": "ATM 2506 - Diebold - Aeropuerto - Dispensador de dinero. Tiene las correas verticales salidas",
-        "desc": "Diebold - Aeropuerto - Dispensador de dinero. Tiene las correas verticales salidas",
-        "estado": "En espera del cliente",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "21/12/2026 10:16",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59457"
       }
     ]
   }
