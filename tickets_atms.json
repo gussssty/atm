@@ -1,8 +1,21 @@
 {
-  "actualizado": "Jueves 24/12/2026 09:06hs",
-  "total_tickets": 8,
-  "atms_con_tickets": 7,
+  "actualizado": "Jueves 24/12/2026 16:22hs",
+  "total_tickets": 7,
+  "atms_con_tickets": 6,
   "tickets": {
+    "2510": [
+      {
+        "key": "SIT-59762",
+        "atm_id": 2510,
+        "resumen": "ATM 2510 - DN - Andacollo - CPU/Sistema Operativo. No inicia el sistema operativo.",
+        "desc": "DN - Andacollo - CPU/Sistema Operativo. No inicia el sistema operativo.",
+        "estado": "En progreso",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "24/12/2026 10:31",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59762"
+      }
+    ],
     "6350": [
       {
         "key": "SIT-59653",
@@ -14,19 +27,6 @@
         "prioridad": "Alta",
         "creado": "23/12/2026 12:33",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59653"
-      }
-    ],
-    "9688": [
-      {
-        "key": "SIT-59631",
-        "atm_id": 9688,
-        "resumen": "ATM 9688 - Wincor - Rincon de Emilio - falla dispensador, error 1.7, clamp desincronizado.",
-        "desc": "Wincor - Rincon de Emilio - falla dispensador, error 1.7, clamp desincronizado.",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "23/12/2026 09:48",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59631"
       }
     ],
     "9655": [
@@ -90,19 +90,6 @@
         "prioridad": "Media",
         "creado": "22/12/2026 08:42",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59531"
-      }
-    ],
-    "9624": [
-      {
-        "key": "SIT-59506",
-        "atm_id": 9624,
-        "resumen": "ATM 9624 - Wincor - Picun Leufu - Falla dispenser, error cod. 2.8, error shutter, queda la puerta abierta. ",
-        "desc": "Wincor - Picun Leufu - Falla dispenser, error cod. 2.8, error shutter, queda la puerta abierta.",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "21/12/2026 14:24",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59506"
       }
     ]
   }
