@@ -1,13 +1,13 @@
 {
-  "actualizado": "Viernes 25/12/2026 06:00hs",
+  "actualizado": "Viernes 25/12/2026 07:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 71,
+    "Operativo": 72,
     "Advertencia": 94,
     "Sin insumos": 26,
     "No dispensa": 3,
     "Falla depósito": 6,
-    "Fuera de servicio": 6
+    "Fuera de servicio": 5
   },
   "atms": {
     "21219": {
@@ -31,18 +31,6 @@
       "falla_corta": "Offline (DOWN)",
       "falla_cat": "Comunicacion",
       "fecha": "16/12/2026 12:10",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
-    "21207": {
-      "estado": "FUERA DE SERVICIO",
-      "label": "Fuera de servicio",
-      "color": "#E53935",
-      "icono": "✗",
-      "falla": "Comunicacion - Offline (DOWN)",
-      "falla_corta": "Offline (DOWN)",
-      "falla_cat": "Comunicacion",
-      "fecha": "25/12/2026 02:26",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -1701,6 +1689,18 @@
       "fecha": "24/12/2026 08:31",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
+    },
+    "21207": {
+      "estado": "OK",
+      "label": "Operativo",
+      "color": "#43A047",
+      "icono": "✓",
+      "falla": "nan",
+      "falla_corta": "nan",
+      "falla_cat": "",
+      "fecha": "25/12/2026 06:29",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "21203": {
       "estado": "OK",
