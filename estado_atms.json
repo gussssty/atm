@@ -1,5 +1,5 @@
 {
-  "actualizado": "Jueves 24/12/2026 21:00hs",
+  "actualizado": "Jueves 24/12/2026 22:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 75,
@@ -958,6 +958,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "9636": {
+      "estado": "ADVERTENCIA",
+      "label": "Advertencia",
+      "color": "#43A047",
+      "icono": "⚠",
+      "falla": "Lectora - Advertencia",
+      "falla_corta": "Advertencia",
+      "falla_cat": "Lectora",
+      "fecha": "24/12/2026 21:43",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
+    },
     "9633": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -1161,18 +1173,6 @@
       "fecha": "24/12/2026 19:09",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
-    },
-    "6366": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "23/12/2026 22:30",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
     },
     "6359": {
       "estado": "ADVERTENCIA",
@@ -1638,7 +1638,7 @@
       "falla": "nan",
       "falla_corta": "nan",
       "falla_cat": "",
-      "fecha": "24/12/2026 11:55",
+      "fecha": "24/12/2026 21:14",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -1867,18 +1867,6 @@
       "falla_corta": "nan",
       "falla_cat": "",
       "fecha": "22/12/2026 05:32",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
-    },
-    "9636": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "18/12/2026 05:20",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
@@ -2146,6 +2134,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "6366": {
+      "estado": "OK",
+      "label": "Operativo",
+      "color": "#43A047",
+      "icono": "✓",
+      "falla": "nan",
+      "falla_corta": "nan",
+      "falla_cat": "",
+      "fecha": "24/12/2026 21:56",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
     "6365": {
       "estado": "OK",
       "label": "Operativo",
@@ -2274,7 +2274,7 @@
       "falla": "nan",
       "falla_corta": "nan",
       "falla_cat": "",
-      "fecha": "24/12/2026 11:47",
+      "fecha": "24/12/2026 21:13",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
