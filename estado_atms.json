@@ -1,10 +1,10 @@
 {
-  "actualizado": "Sábado 26/12/2026 10:00hs",
+  "actualizado": "Sábado 26/12/2026 11:00hs",
   "total": 206,
   "resumen": {
     "Operativo": 71,
-    "Advertencia": 93,
-    "Sin insumos": 28,
+    "Advertencia": 92,
+    "Sin insumos": 29,
     "No dispensa": 3,
     "Falla depósito": 6,
     "Fuera de servicio": 5
@@ -285,6 +285,18 @@
       "fecha": "25/12/2026 21:02",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
+    },
+    "9663": {
+      "estado": "INSUMOS",
+      "label": "Sin insumos",
+      "color": "#43A047",
+      "icono": "📦",
+      "falla": "Hopper 1 - Vacio",
+      "falla_corta": "Vacio",
+      "falla_cat": "Hopper 1",
+      "fecha": "26/12/2026 10:08",
+      "conectiv": "TCP/IP",
+      "carga": "INICIO DE CARGA"
     },
     "9649": {
       "estado": "INSUMOS",
@@ -849,18 +861,6 @@
       "fecha": "19/12/2026 05:32",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
-    },
-    "9663": {
-      "estado": "ADVERTENCIA",
-      "label": "Advertencia",
-      "color": "#43A047",
-      "icono": "⚠",
-      "falla": "Lectora - Advertencia",
-      "falla_corta": "Advertencia",
-      "falla_cat": "Lectora",
-      "fecha": "23/12/2026 11:07",
-      "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
     },
     "9662": {
       "estado": "ADVERTENCIA",
