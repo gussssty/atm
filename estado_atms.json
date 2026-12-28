@@ -1,9 +1,9 @@
 {
-  "actualizado": "Domingo 27/12/2026 22:00hs",
+  "actualizado": "Domingo 27/12/2026 23:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 43,
-    "Advertencia": 98,
+    "Operativo": 42,
+    "Advertencia": 99,
     "Sin insumos": 37,
     "No dispensa": 15,
     "Falla depósito": 6,
@@ -1042,6 +1042,18 @@
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
     },
+    "9683": {
+      "estado": "ADVERTENCIA",
+      "label": "Advertencia",
+      "color": "#43A047",
+      "icono": "⚠",
+      "falla": "Lectora - Advertencia",
+      "falla_corta": "Advertencia",
+      "falla_cat": "Lectora",
+      "fecha": "27/12/2026 22:42",
+      "conectiv": "TCP/IP",
+      "carga": "CARGA ABORTADA !!"
+    },
     "9677": {
       "estado": "ADVERTENCIA",
       "label": "Advertencia",
@@ -2049,18 +2061,6 @@
       "fecha": "24/12/2026 10:10",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
-    },
-    "9683": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "24/12/2026 12:43",
-      "conectiv": "TCP/IP",
-      "carga": "CARGA ABORTADA !!"
     },
     "9676": {
       "estado": "OK",
