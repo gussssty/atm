@@ -1,8 +1,21 @@
 {
-  "actualizado": "Martes 29/12/2026 07:23hs",
-  "total_tickets": 9,
-  "atms_con_tickets": 7,
+  "actualizado": "Martes 29/12/2026 15:29hs",
+  "total_tickets": 6,
+  "atms_con_tickets": 4,
   "tickets": {
+    "5302": [
+      {
+        "key": "SIT-60019",
+        "atm_id": 5302,
+        "resumen": "ATM 5302 - NCR - Heller - Vandalismo. Dañan frente del cajero y el teclado PinPad",
+        "desc": "NCR - Heller - Vandalismo. Dañan frente del cajero y el teclado PinPad",
+        "estado": "En progreso",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "29/12/2026 14:03",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-60019"
+      }
+    ],
     "2542": [
       {
         "key": "SIT-59905",
@@ -25,58 +38,6 @@
         "prioridad": "Media",
         "creado": "28/12/2026 11:40",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59885"
-      }
-    ],
-    "9620": [
-      {
-        "key": "SIT-59847",
-        "atm_id": 9620,
-        "resumen": "ATM 9620 - NCR - Alta Barda - Dispensador de dinero. Falla mecánica. ",
-        "desc": "NCR - Alta Barda - Dispensador de dinero. Falla mecánica.",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "28/12/2026 09:10",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59847"
-      }
-    ],
-    "2528": [
-      {
-        "key": "SIT-59829",
-        "atm_id": 2528,
-        "resumen": "ATM 2528 - NCR - Plottier - Lectora de tarjeta. HW Error",
-        "desc": "NCR - Plottier - Lectora de tarjeta. HW Error",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "28/12/2026 08:42",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59829"
-      }
-    ],
-    "2510": [
-      {
-        "key": "SIT-59762",
-        "atm_id": 2510,
-        "resumen": "ATM 2510 - DN - Andacollo - CPU/Sistema Operativo. No inicia el sistema operativo.",
-        "desc": "DN - Andacollo - CPU/Sistema Operativo. No inicia el sistema operativo.",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "24/12/2026 10:31",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59762"
-      }
-    ],
-    "9655": [
-      {
-        "key": "SIT-59591",
-        "atm_id": 9655,
-        "resumen": "ATM 9655 - Wincor - Villa Angostura - falla depositario, Error cod. 20.",
-        "desc": "Wincor - Villa Angostura - falla depositario, Error cod. 20.",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Media",
-        "creado": "22/12/2026 14:32",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59591"
       }
     ],
     "2527": [
