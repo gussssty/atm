@@ -1,7 +1,7 @@
 {
-  "actualizado": "Miércoles 30/12/2026 12:45hs",
-  "total_tickets": 6,
-  "atms_con_tickets": 5,
+  "actualizado": "Miércoles 30/12/2026 18:46hs",
+  "total_tickets": 5,
+  "atms_con_tickets": 4,
   "tickets": {
     "9633": [
       {
@@ -22,24 +22,11 @@
         "atm_id": 9637,
         "resumen": "ATM 9637 - Diebold - Santo Tomas - falla sistema operativo, no inicia. ",
         "desc": "Diebold - Santo Tomas - falla sistema operativo, no inicia.",
-        "estado": "En progreso",
+        "estado": "Pendiente proveedor",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Alta",
         "creado": "30/12/2026 08:16",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-60041"
-      }
-    ],
-    "5302": [
-      {
-        "key": "SIT-60019",
-        "atm_id": 5302,
-        "resumen": "ATM 5302 - NCR - Heller - Vandalismo. Dañan frente del cajero y el teclado PinPad",
-        "desc": "NCR - Heller - Vandalismo. Dañan frente del cajero y el teclado PinPad",
-        "estado": "En progreso",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Alta",
-        "creado": "29/12/2026 14:03",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-60019"
       }
     ],
     "2527": [
@@ -72,7 +59,7 @@
         "atm_id": 5300,
         "resumen": "ATM 5300 - Wincor - Rincón de los Sauces - Dispensador de dinero. Reiteradas fallas. ",
         "desc": "Wincor - Rincón de los Sauces - Dispensador de dinero. Reiteradas fallas.",
-        "estado": "Pendiente proveedor",
+        "estado": "En espera del cliente",
         "tipo": "Reporte de errores y fallas - CAUT",
         "prioridad": "Media",
         "creado": "22/12/2026 08:42",
