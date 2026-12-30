@@ -1,8 +1,34 @@
 {
-  "actualizado": "Miércoles 30/12/2026 04:35hs",
+  "actualizado": "Miércoles 30/12/2026 12:45hs",
   "total_tickets": 6,
-  "atms_con_tickets": 4,
+  "atms_con_tickets": 5,
   "tickets": {
+    "9633": [
+      {
+        "key": "SIT-60042",
+        "atm_id": 9633,
+        "resumen": "ATM 9633 - Diebold - El Sauce - Falla de impresora, no corre el papel en forma normal y se atasca.",
+        "desc": "Diebold - El Sauce - Falla de impresora, no corre el papel en forma normal y se atasca.",
+        "estado": "Pendiente proveedor",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "30/12/2026 08:19",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-60042"
+      }
+    ],
+    "9637": [
+      {
+        "key": "SIT-60041",
+        "atm_id": 9637,
+        "resumen": "ATM 9637 - Diebold - Santo Tomas - falla sistema operativo, no inicia. ",
+        "desc": "Diebold - Santo Tomas - falla sistema operativo, no inicia.",
+        "estado": "En progreso",
+        "tipo": "Reporte de errores y fallas - CAUT",
+        "prioridad": "Alta",
+        "creado": "30/12/2026 08:16",
+        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-60041"
+      }
+    ],
     "5302": [
       {
         "key": "SIT-60019",
@@ -14,30 +40,6 @@
         "prioridad": "Alta",
         "creado": "29/12/2026 14:03",
         "url": "https://servicedeskbpn.atlassian.net/browse/SIT-60019"
-      }
-    ],
-    "2542": [
-      {
-        "key": "SIT-59905",
-        "atm_id": 2542,
-        "resumen": "ATM 2542 - Wincor - San Martin de los Andes - Falla dispenser, falla en modulo 2. Inoperativo",
-        "desc": "Wincor - San Martin de los Andes - Falla dispenser, falla en modulo 2. Inoperativo",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Media",
-        "creado": "28/12/2026 13:24",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59905"
-      },
-      {
-        "key": "SIT-59885",
-        "atm_id": 2542,
-        "resumen": "ATM 2542 - Wincor - San Martin de los Andes - falla en impresora de clientes, no corta el papel la guillotina, sale continuamente. ",
-        "desc": "Wincor - San Martin de los Andes - falla en impresora de clientes, no corta el papel la guillotina, sale continuamente.",
-        "estado": "Pendiente proveedor",
-        "tipo": "Reporte de errores y fallas - CAUT",
-        "prioridad": "Media",
-        "creado": "28/12/2026 11:40",
-        "url": "https://servicedeskbpn.atlassian.net/browse/SIT-59885"
       }
     ],
     "2527": [
