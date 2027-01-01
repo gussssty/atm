@@ -1,13 +1,13 @@
 {
-  "actualizado": "Viernes 01/01/2027 12:00hs",
+  "actualizado": "Viernes 01/01/2027 13:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 53,
+    "Operativo": 52,
     "Advertencia": 95,
     "Sin insumos": 30,
     "No dispensa": 15,
     "Falla depósito": 5,
-    "Fuera de servicio": 8
+    "Fuera de servicio": 9
   },
   "atms": {
     "21209": {
@@ -105,6 +105,18 @@
       "fecha": "10/12/2026 09:37",
       "conectiv": "TCP/IP",
       "carga": "INICIO DE CARGA"
+    },
+    "2513": {
+      "estado": "FUERA DE SERVICIO",
+      "label": "Fuera de servicio",
+      "color": "#E53935",
+      "icono": "✗",
+      "falla": "Lectora - Fuera de Servicio",
+      "falla_corta": "Fuera de Servicio",
+      "falla_cat": "Lectora",
+      "fecha": "01/01/2027 12:45",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
     },
     "21223": {
       "estado": "NO PAGA",
@@ -678,9 +690,9 @@
       "falla": "Hopper 1 - Vacio",
       "falla_corta": "Vacio",
       "falla_cat": "Hopper 1",
-      "fecha": "30/12/2026 15:14",
+      "fecha": "01/01/2027 12:56",
       "conectiv": "TCP/IP",
-      "carga": "INICIO DE CARGA"
+      "carga": "CONTINUA CARGANDO"
     },
     "2544": {
       "estado": "INSUMOS",
@@ -2419,18 +2431,6 @@
       "falla_corta": "nan",
       "falla_cat": "",
       "fecha": "30/12/2026 13:30",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
-    "2513": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "31/12/2026 07:08",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
