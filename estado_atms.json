@@ -1,9 +1,9 @@
 {
-  "actualizado": "Viernes 01/01/2027 22:00hs",
+  "actualizado": "Viernes 01/01/2027 23:00hs",
   "total": 206,
   "resumen": {
-    "Operativo": 53,
-    "Advertencia": 96,
+    "Operativo": 52,
+    "Advertencia": 97,
     "Sin insumos": 30,
     "No dispensa": 15,
     "Falla depósito": 5,
@@ -834,7 +834,7 @@
       "falla": "Lectora - Advertencia",
       "falla_corta": "Advertencia",
       "falla_cat": "Lectora",
-      "fecha": "31/12/2026 11:10",
+      "fecha": "01/01/2027 22:50",
       "conectiv": "TCP/IP",
       "carga": "CARGA ABORTADA !!"
     },
@@ -1543,6 +1543,18 @@
       "falla_corta": "Advertencia",
       "falla_cat": "Dispensador",
       "fecha": "31/12/2026 16:33",
+      "conectiv": "TCP/IP",
+      "carga": "CONTINUA CARGANDO"
+    },
+    "5330": {
+      "estado": "ADVERTENCIA",
+      "label": "Advertencia",
+      "color": "#43A047",
+      "icono": "⚠",
+      "falla": "Lectora - Advertencia",
+      "falla_corta": "Advertencia",
+      "falla_cat": "Lectora",
+      "fecha": "01/01/2027 22:27",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
@@ -2263,18 +2275,6 @@
       "falla_corta": "nan",
       "falla_cat": "",
       "fecha": "30/12/2026 11:33",
-      "conectiv": "TCP/IP",
-      "carga": "CONTINUA CARGANDO"
-    },
-    "5330": {
-      "estado": "OK",
-      "label": "Operativo",
-      "color": "#43A047",
-      "icono": "✓",
-      "falla": "nan",
-      "falla_corta": "nan",
-      "falla_cat": "",
-      "fecha": "30/12/2026 09:58",
       "conectiv": "TCP/IP",
       "carga": "CONTINUA CARGANDO"
     },
